@@ -1,28 +1,27 @@
 # northsouthlabs.co
 
-Static splash page for North South Labs, served by Vercel at
-[northsouthlabs.co](https://northsouthlabs.co). No build step, no framework, no JS.
-
-This project also owns the apex routing, so it is the reason
-[northsouthlabs.co/ai/archive](https://northsouthlabs.co/ai/archive) resolves — see *Routing*
-below before changing `vercel.json`.
+Portfolio site for North South Labs, served by Vercel at
+[northsouthlabs.co](https://northsouthlabs.co). A single-page Vite + React + Tailwind app.
 
 ## Contents
 
-| File | Purpose |
+| Path | Purpose |
 | --- | --- |
-| `index.html` | The whole page — self-contained HTML + CSS |
-| `vercel.json` | Routing, headers, and the rewrite that serves the Archive under `/ai/archive` |
-| `og.png` | 1200×630 social share card |
-| `og-source.html` | The HTML `og.png` is rendered from |
-| `favicon.svg`, `apple-touch-icon.png` | Site icons |
-| `robots.txt`, `sitemap.xml` | Basic SEO |
-| `.nojekyll` | Vestigial, from the GitHub Pages era. Harmless; Vercel does not run Jekyll |
+| `index.html` | Vite entry: metadata, fonts, and the `#root` element |
+| `src/data.ts` | All page copy and the architecture diagram data. Edit text here |
+| `src/App.tsx` | Page layout: nav, hero, project deck, method, contact. `src/Reel.tsx` is the 3D row of project clips and `src/shots.ts` lists the clips |
+| `src/Diagram.tsx` | Draws each architecture diagram from the grid data in `data.ts` |
+| `src/hooks.ts` | Scroll reveal and the hero's contour animation |
+| `src/styles.css` | Site styles. Tailwind is loaded here for the `components/ui` pieces |
+| `src/components/ui/` | Components copied from Magic UI (as listed on 21st.dev): browser frame, border beam, number ticker, blur fade |
+| `public/` | Files served as they are: `threshold.html`, `og.png`, `og-source.html`, icons, `robots.txt`, `sitemap.xml`, and `shots/` (project clips and their poster stills) |
+| `vercel.json` | Build settings, routing, headers, and the Threshold download redirects |
 
 ## Deploying
 
 The Vercel project `northsouthlabs-co` is connected to this repo, so **a push to `main` deploys
-to production**. There is nothing to run by hand.
+to production**. `vercel.json` sets the framework, build command and output directory, so the
+project's dashboard settings do not need to match.
 
 It was CLI-only (`vercel --prod`) until 2026-08-22, which is worth knowing because the failure
 mode of a manual deploy is silence — the sibling Archive project sat a day behind five merged
@@ -36,21 +35,13 @@ restore the alias — pushing depends on it.
 
 ## Routing
 
-`vercel.json` rewrites `/ai/archive` and `/ai/archive/:path*` to the `ai-archive` Vercel
-project, which is a separate repo. Two consequences worth remembering:
-
-- **The apex and the Archive share an origin.** That was chosen deliberately over a subdomain,
-  and it means the Archive's Supabase session in `localStorage` is reachable by any script on
-  this page. Keep this page dependency-free; it is not just a stylistic preference.
-- **Headers set here apply to the rewritten path too.** `Referrer-Policy:
-  strict-origin-when-cross-origin` overrides the stricter `same-origin` the Archive asks for.
-  That is fine — `strict-origin` already withholds the path cross-origin, and the identifying
-  part of an Archive URL is in the hash fragment, which browsers never send in a referrer — but
-  it is the kind of thing to check before adding a header here.
+`vercel.json` holds the Threshold download redirects and two site-wide headers
+(`X-Content-Type-Options` and `Referrer-Policy`). The rewrite that once served the Archive under
+`/ai/archive` was removed in commit `180b0e3`, so this site no longer shares an origin with it.
 
 ## Project Threshold downloads
 
-`threshold.html` is an unlisted (noindex, not linked, not in the sitemap) playtest download
+`public/threshold.html` is an unlisted (noindex, not linked, not in the sitemap) playtest download
 page at `/threshold`. Unlisted is not private: anyone with the link can download. The zips
 are too big for git, so they live in the public Vercel Blob store `threshold-builds`
 (connected to the development environment only, so its read-write token is only in the
@@ -64,11 +55,40 @@ checksums on the page:
 
 ## Editing
 
-Edit `index.html` and push to `main`. To preview locally:
+    npm install
+    npm run dev        # http://127.0.0.1:5173
+    npm run build      # typecheck, then build into dist/
 
-    python3 -m http.server 8787
+Copy lives in `src/data.ts`, one object per project. Each diagram in `D` is a grid: nodes are
+`[id, label, sublabel, column, row, isModel]` and edges are `[from, to, label]`. To add or drop a
+project, edit `projects` and `D`; the index, the deck and the counts follow. The commit count in
+the hero is a constant in `App.tsx`.
 
-then open http://localhost:8787.
+Each of the four clips in `public/shots/` is a short silent MP4 with a WebP poster, registered in
+`SHOTS` at the top of `App.tsx`. They play only while on screen. How each was made:
+
+- **Soglio:** the live site, scrolled frame by frame in headless Chrome.
+- **My Race Analyst:** four pages (debrief, predictions, replay, stewards) in the app's local review harness (`/review.html?workspace=/debrief/2026/12`, then the sidebar),
+  which runs on fixture data with no sign-in. The positions in it are sample data.
+- **Borough:** the `grown` city from `tools/city.html` at 4,500 ticks, saved and loaded into the
+  real game on the dev server, then run at 5x with a slow camera orbit.
+- **Little Room:** the game's own dev server (web build, which carries no names or family photos), played by a Playwright script: trace a circle, play the chimes, pack the picnic.
+- **Refinery & Archive:** the two running services, read-only: the scored list, a repo search, one item, an Archive search.
+- **Meridian:** Compass on its own synthetic fixtures, with host names, key ids and paths blurred before paint.
+- **Household OS:** the app's `/design` harness on invented fixture data, with every item, event and money figure blurred.
+- **Isogon Cloud:** the guided demo's first-deployment wizard, driven through its five steps.
+- **Project Threshold:** `godot --write-movie` with the game's own `--shots` capture mode, where a
+  bot plays the lead (`--level=experiment --seed=1 --fast=0`).
+
+On windows at least 1024px wide and 620px tall, the project sections form a horizontal deck:
+`.deck` is as tall as one viewport per project, `.deck-pin` sticks, and `Deck` in `App.tsx` moves
+`.deck-track` sideways as the page scrolls. Smaller windows get the same sections stacked
+vertically. Keep each project's copy short enough to fit one screen.
+
+Only projects that are safe to describe publicly are on the page. Deliberately left off: anything
+naming family members, finances, an employer, or unreleased product names awaiting clearance.
+
+Push to `main` to publish.
 
 ## Regenerating the social card
 
@@ -77,7 +97,7 @@ then open http://localhost:8787.
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
       --headless --disable-gpu --hide-scrollbars \
       --virtual-time-budget=6000 --window-size=1200,630 \
-      --screenshot=og.png file://$PWD/og-source.html
+      --screenshot=public/og.png file://$PWD/public/og-source.html
 
 ## Origin
 
