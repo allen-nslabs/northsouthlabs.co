@@ -13,7 +13,7 @@ export const SHOTS: Record<string, ShotInfo> = {
   'race-analyst': { video: '/shots/race.mp4', poster: '/shots/race.webp', frame: 'browser', url: 'myraceanalyst.app', caption: 'Debrief, predictions, replay and stewards, on sample data' },
   soglio: { video: '/shots/soglio.mp4', poster: '/shots/soglio.webp', frame: 'browser', url: 'soglio.app', caption: 'The public site, top to bottom' },
   borough: { video: '/shots/borough.mp4', poster: '/shots/borough.webp', frame: 'browser', url: 'borough.nslbuild.dev', caption: 'A city filling in, sped up' },
-  refinery: { video: '/shots/refinery.mp4', poster: '/shots/refinery.webp', frame: 'still', caption: 'Scored posts, a repo search, one item opened' },
+  refinery: { video: '/shots/refinery.mp4', poster: '/shots/refinery.webp', frame: 'still', caption: 'New material scored, one item analyzed, the library searched' },
   assay: { video: '/shots/assay.mp4', poster: '/shots/assay.webp', frame: 'still', caption: 'Graded ideas, then one company brief' },
   meridian: { video: '/shots/meridian.mp4', poster: '/shots/meridian.webp', frame: 'still', caption: 'The Compass dashboard, on synthetic data' },
   isogon: { video: '/shots/isogon.mp4', poster: '/shots/isogon.webp', frame: 'still', caption: 'A first deployment, in the guided demo' },

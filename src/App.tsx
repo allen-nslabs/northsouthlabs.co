@@ -9,7 +9,6 @@ import { SHOTS } from './shots'
 import { Reel, WIDE_QUERY } from './Reel'
 
 const byId = Object.fromEntries(projects.map((p) => [p.id, p]))
-const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve']
 const pad = (n: number) => String(n).padStart(2, '0')
 const DECK_QUERY = WIDE_QUERY
 
@@ -43,7 +42,7 @@ function Scramble({ text }: { text: string }) {
   return <span ref={ref} className="mono" aria-label={text}>{shown}</span>
 }
 
-const NAV = [['work', 'Projects'], ['deck', 'Diagrams'], ['method', 'Method'], ['contact', 'Contact']]
+const NAV = [['work', 'Projects'], ['deck', 'Details'], ['method', 'Method'], ['contact', 'Contact']]
 
 function Nav() {
   const bar = useRef<HTMLElement>(null)
@@ -95,7 +94,6 @@ function Hero() {
   useContours(canvas)
   const title = 'Applied AI, built for real use.'
   const words = title.split(' ')
-  const commits = 4200
   const tick = 'text-inherit dark:text-inherit tracking-[inherit]'
   return (
     <section className="hero">
@@ -110,13 +108,14 @@ function Hero() {
           ))}
         </h1>
         <p className="lede">
-          {COUNT[projects.length]} projects from the studio: products, games, and the platform they run on. Watch each one working, then
-          see how it is put together and <em>where the model sits</em> in it.
+          Explore a race analyst that works from lap times, an iPhone app for comparing home tours, and a city builder you can play
+          in your browser. Several of these projects use AI to answer questions about a recording, a race or a set of documents.
+          Each one has a demo and a closer look at how we built it.
         </p>
         <div className="stats">
           <div><strong>{reduceMotion ? projects.length : <NumberTicker value={projects.length} delay={0.7} className={tick} />}</strong><span className="mono">Projects</span></div>
-          <div><strong>{reduceMotion ? 3 : <NumberTicker value={3} delay={0.7} className={tick} />}</strong><span className="mono">Public today</span></div>
-          <div><strong>{reduceMotion ? '4,200' : <NumberTicker value={commits} delay={0.7} className={tick} />}+</strong><span className="mono">Commits</span></div>
+          <div><strong>{reduceMotion ? 2 : <NumberTicker value={2} delay={0.7} className={tick} />}</strong><span className="mono">Open to try</span></div>
+          <div><strong>{reduceMotion ? 1 : <NumberTicker value={1} delay={0.7} className={tick} />}</strong><span className="mono">By invitation</span></div>
         </div>
       </div>
     </section>
@@ -169,7 +168,7 @@ function Sheet({ p, i, n }: { p: Project; i: number; n: number }) {
             <p className="kind">{p.kind}</p>
             <p>{p.body}</p>
             <div className="ai">
-              <span className="mono">Where the model sits</span>
+              <span className="mono">Where AI is used</span>
               <p>{p.ai}</p>
             </div>
             <div className="tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
@@ -182,7 +181,7 @@ function Sheet({ p, i, n }: { p: Project; i: number; n: number }) {
             {shot && (
               <div className="vis-toggle" role="group" aria-label={`${p.name} view`}>
                 <button type="button" className={view === 'arch' ? 'on' : undefined} aria-pressed={view === 'arch'} onClick={() => setView('arch')}>Architecture</button>
-                <button type="button" className={view === 'screen' ? 'on' : undefined} aria-pressed={view === 'screen'} onClick={() => setView('screen')}>On screen</button>
+                <button type="button" className={view === 'screen' ? 'on' : undefined} aria-pressed={view === 'screen'} onClick={() => setView('screen')}>Product view</button>
               </div>
             )}
             {view === 'screen' && shot ? (
@@ -315,7 +314,7 @@ function Method() {
     <section className="method" id="method">
       <div className="wrap">
         <p className="mono">Method</p>
-        <h2>Six rules the studio builds by.</h2>
+        <h2>How we build with AI.</h2>
         <div className="rules">
           {rules.map((r) => (
             <Reveal key={r.n} as="article">
@@ -334,8 +333,8 @@ function Small() {
   return (
     <section className="small">
       <div className="wrap">
-        <p className="mono">Smaller instruments</p>
-        <h2>Parts that earned their own repository.</h2>
+        <p className="mono">Also built</p>
+        <h2>Tools behind the projects.</h2>
         <div className="small-grid">
           {small.map((s) => (
             <Reveal key={s.title}>
@@ -384,7 +383,7 @@ export default function App() {
         <section className="contact" id="contact">
           <div className="wrap">
             <p className="mono">Contact</p>
-            <h2>Have something worth building?</h2>
+            <h2>Contact North South Labs.</h2>
             <a className="cta" href="mailto:hello@northsouthlabs.co">hello@northsouthlabs.co <span aria-hidden="true">→</span></a>
           </div>
         </section>

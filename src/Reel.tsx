@@ -106,7 +106,7 @@ export function Reel() {
       {projects.map((q, i) => <i key={q.id} className="reel-snap" style={{ top: `${i * STEP * 100}vh` }} />)}
       <div className="reel-pin">
         <div className="wrap reel-head">
-          <p className="mono">Projects</p>
+          <p className="mono">Project demos</p>
           <h2>{COUNT[N] ?? N} projects, in motion.</h2>
         </div>
         <div className="reel-stage">
@@ -118,7 +118,7 @@ export function Reel() {
                 ref={(el) => { cards.current[i] = el }}
                 href={`#${q.id}`}
                 className={`reel-card${i === cur ? ' on' : ''}`}
-                aria-label={`${q.name}: see how it is built`}
+                aria-label={`How we built ${q.name}`}
                 onClick={(ev) => {
                   // A card off to the side comes to the front first. The front card opens its sheet.
                   if (wide && i !== cur) { ev.preventDefault(); ev.stopPropagation(); goTo(i) }
@@ -150,7 +150,7 @@ export function Reel() {
           </AnimatePresence>
           <div className="reel-side">
             <span className={`status ${p.indexStatusClass}`}>{p.indexStatus}</span>
-            <a className="visit" href={`#${p.id}`}>How it is built <span aria-hidden="true">→</span></a>
+            <a className="visit" href={`#${p.id}`}>How we built {p.name} <span aria-hidden="true">→</span></a>
             <span className="hud-nav">
               <button type="button" aria-label="Previous project" disabled={cur === 0} onClick={() => goTo(cur - 1)}>←</button>
               <button type="button" aria-label="Next project" disabled={cur === N - 1} onClick={() => goTo(cur + 1)}>→</button>

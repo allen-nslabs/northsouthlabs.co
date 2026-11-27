@@ -110,8 +110,8 @@ export function Plate({ k }: { k: string }) {
       <div className="glow" />
       <div className="plate-scroll"><Diagram k={k} /></div>
       <figcaption>
-        <span className="mono key">Model in the loop</span>
-        <span className="mono">Architecture, simplified</span>
+        <span className="mono">{D[k].cap}</span>
+        <span className="mono key">AI model or agent</span>
       </figcaption>
     </figure>
   )

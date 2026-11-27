@@ -7,7 +7,7 @@ export interface Project {
   diagram: string; blurb: string; indexStatus: string; indexStatusClass: string;
 }
 /** n: [id, label, sublabel, column, row, isModel?]   e: [from, to, label?] */
-export interface Diagram { alt: string; n: (string | number)[][]; e: string[][] }
+export interface Diagram { cap: string; alt: string; n: (string | number)[][]; e: string[][] }
 
 export const projects: Project[] = [
   {
@@ -16,13 +16,12 @@ export const projects: Project[] = [
     "statusClass": "live",
     "status": "Live, by invite",
     "name": "My Race Analyst",
-    "kind": "A chat analyst for grand prix weekends",
-    "body": "Ask why a strategy worked or who had the pace, and it answers from real timing data: half a million laps behind versioned database views. Every answer comes with the queries that produced it, and its race predictions are published and scored afterwards.",
-    "ai": "Claude runs a bounded tool loop: eight calls and sixty seconds per turn, every call validated before it touches the database. It may not answer a data question from memory or work out a gap itself. A second, headless pipeline reads stewards' decision PDFs into a strict schema.",
+    "kind": "Ask a question about a Grand Prix weekend",
+    "body": "Why did that strategy work? Who had the better pace? My Race Analyst looks up the answer in real timing data, about half a million laps, and shows the database queries behind it. It also publishes race predictions and scores them after the race. Access is by invitation.",
+    "ai": "Claude has to look up every racing figure, and it may not answer a data question from memory. Software calculates the gaps between drivers. Each question gets a bounded amount of work: at most eight lookups and sixty seconds, with every lookup validated before it reaches the database. A separate process, outside the chat, reads stewards' decision documents into a fixed format.",
     "notes": [
-      "An eval bank of about 190 cases, scored by rule graders plus a model judge whose agreement with people is itself measured.",
-      "A cheaper routing model was tested and dropped: 87% accuracy at 3.7 times the cost.",
-      "A debrief section that read no data is withheld, even when the judge rated it grounded."
+      "If a section of the race recap didn't look up any data, we leave it out, even if the AI reviewer accepted it.",
+      "We test the analyst on about 190 cases. Some checks follow fixed rules. We also compare an AI reviewer's scores with human reviews to see how often they agree."
     ],
     "tags": [
       "React",
@@ -49,13 +48,13 @@ export const projects: Project[] = [
     "statusClass": "live",
     "status": "Live on web and the App Store",
     "name": "Soglio",
-    "kind": "Tour. Analyze. Decide.",
-    "body": "For buyers, investors and the agents who work with them. Film and narrate a walkthrough on an iPhone; Soglio turns the audio and video into structured observations, writes a brief, and lines properties up against each other.",
-    "ai": "Three models share the work. Whisper transcribes. Claude Haiku pulls observations out through a forced tool call and reads batches of scene-change frames. Claude Sonnet writes the brief, and every claim in it must carry a timestamp back into the recording.",
+    "kind": "Compare homes after the tour",
+    "body": "Film a walkthrough on your iPhone and talk through what you notice. Soglio turns the recording into notes you can compare across properties. Each claim in the written brief carries a timestamp, so you can find the moment it came from. It is for buyers, investors and the agents who work with them.",
+    "ai": "Three models share the work. Whisper transcribes the tour. Claude Haiku reviews the transcript and selected video frames and pulls out observations. Claude Sonnet writes the brief.",
     "notes": [
-      "Python does the deal arithmetic, and the model only writes about the numbers it is handed.",
-      "One conditional UPDATE decides which pipeline may publish a brief, which closed a race between two of them.",
-      "On the phone, what to upload next is a pure function of disk and server state, written after tours were lost."
+      "We changed how uploads work after some tours were lost. The phone now checks what is on the device against what reached the server before choosing what to upload next.",
+      "The app calculates the deal figures. The model gets the results and explains them in the brief.",
+      "Two processes could try to publish the same brief. We changed the database so only one can publish it."
     ],
     "tags": [
       "SwiftUI",
@@ -83,13 +82,13 @@ export const projects: Project[] = [
     "statusClass": "",
     "status": "Running",
     "name": "Meridian",
-    "kind": "The studio's own hosting platform",
-    "body": "An AWS platform described in OpenTofu, where one manifest per project drives local development and deploys. It sits beside a home rack: a Mac mini running a Linux VM with no inbound path. Compass, a read-only dashboard, watches both.",
-    "ai": "No model runs on the platform. Coding agents build it from a written spec, two dozen decision records and scoped work packages. They run as a separate operating-system user with no production credentials, their pull requests come from a machine account, and a person approves them.",
+    "kind": "How we host the studio's projects",
+    "body": "Meridian manages the studio's AWS hosting. Each project has one configuration file that drives both local development and deployment. A dashboard called Compass shows us what is running in AWS and on the studio's Mac mini, which accepts no inbound connections.",
+    "ai": "No model runs on the platform. Coding agents can propose a change, working from a written spec and two dozen decision records. They have no production credentials. A person reviews each change, and production requires a release signed by the owner.",
     "notes": [
-      "Each image is built once and promoted by digest. Production accepts only a release tag the owner has signed.",
-      "Two backup copies with two recovery paths, and a deletion ledger replayed after every restore so deleted users stay deleted.",
-      "Readiness for real users' data is judged on evidence: restore tests, an exit drill, a rollback."
+      "We test a build in staging, then release that same build to production after the owner signs the release.",
+      "We keep two backup copies. When we restore one, we reapply the deletion history so previously deleted users stay deleted.",
+      "Before trusting the platform with users' data, we look for evidence that we can restore a backup and roll back a release."
     ],
     "tags": [
       "OpenTofu",
@@ -104,7 +103,7 @@ export const projects: Project[] = [
     "link": null,
     "fine": null,
     "diagram": "meridian",
-    "blurb": "The hosting platform the rest of this runs on",
+    "blurb": "How the studio hosts its projects",
     "indexStatus": "Running",
     "indexStatusClass": ""
   },
@@ -114,13 +113,13 @@ export const projects: Project[] = [
     "statusClass": "build",
     "status": "Design and guided demo",
     "name": "Isogon Cloud",
-    "kind": "A control plane that never holds your data",
-    "body": "A hosted control plane for infrastructure the customer owns. You start on your own Mac or Linux machine and move into your own AWS account later without starting over. Apps, data, backups and secrets stay on the customer's side. What exists today is the design, a written spec, and a guided demo of the console on sample data with a simulated agent. There is no running service yet.",
-    "ai": "A drift assistant is designed in and not yet built. It would compare what is declared with what is running, explain the gap and draft the fix, running inside the customer's environment on their own API key or a local model. Comparisons are deterministic wherever they can be. The model never writes restore commands and never applies anything: every fix is a pull request or a signed job the customer approves. The demo calls no model.",
+    "kind": "A demo of a hosting console for infrastructure you own",
+    "body": "The idea is to run an app on your own Mac or Linux machine, then move it to your own AWS account when you are ready, without starting over. The proposed service would leave your apps, data, backups and secrets in your environment. Today there is a design, a written spec, and a demo of the console working with sample data and a simulated agent. There is no running service yet.",
+    "ai": "The planned assistant would compare your settings with what is actually running, explain the difference and suggest a change for you to approve. It would run in your environment, on your own API key or a local model, and it would never apply a change itself. The demo simulates this workflow and calls no model.",
     "notes": [
-      "About 1,700 tests. One reads some 300 pages and fails if a shared screen gains a control that signs, approves a production change or takes a secret.",
-      "Acts only the customer may perform sit in a separate demo panel that the console package never imports, so a real portal cannot inherit them.",
-      "The console's CSS is generated from the brand kit: a headless browser opens the mockups and keeps every rule they use."
+      "An automated check reads roughly 300 pages of the demo. It fails if a shared screen can approve a production change, sign one or collect a secret.",
+      "The demo keeps customer approval controls in a separate panel, so they can't accidentally ship as part of the shared console.",
+      "We generate the console's styles from the brand mockups, so the demo follows the same design rules."
     ],
     "tags": [
       "React",
@@ -133,7 +132,7 @@ export const projects: Project[] = [
     "link": null,
     "fine": "Sample organizations and figures in the demo are invented.",
     "diagram": "isogon",
-    "blurb": "A control plane for infrastructure you own, shown as a guided demo",
+    "blurb": "A hosting console for infrastructure you own, shown as a demo",
     "indexStatus": "Design + demo",
     "indexStatusClass": "build"
   },
@@ -143,13 +142,13 @@ export const projects: Project[] = [
     "statusClass": "",
     "status": "Private network",
     "name": "Refinery & Archive",
-    "kind": "A reading pipeline, and the library it feeds",
-    "body": "Refinery follows a short list of trusted sources, transcribes and analyzes what they publish, and lets one reader question it. What is worth keeping crosses, one way, into Archive: a permanent library with search and grounded answers.",
-    "ai": "Analysis is headless Claude with every tool switched off, run from an empty directory. It returns structured claims with verbatim evidence, and a claim whose quote cannot be matched in the source is marked as a hallucination. Embeddings come from a local model. Archive answers with numbered citations over a three-arm rank fusion.",
+    "kind": "A private library for the things we want to keep",
+    "body": "Refinery follows a short list of sources. It transcribes and analyzes new material so we can ask questions about it. We save selected items in Archive, where we can search them later and read answers with citations.",
+    "ai": "For each claim it extracts, the model supplies a quote. Refinery checks whether those words appear in the source and flags any quote it can't match. The model runs with every tool switched off, and the search embeddings come from a local model.",
     "notes": [
-      "An allowlist of nothing replaced a denylist that, when measured, still left 22 tools open.",
-      "The database is the message bus. The worker that holds the credentials dials out and never listens.",
-      "The two systems share a written contract, and a test fails if Archive ever gains a way to call back."
+      "We checked which tools the model could still use. Our blocklist had left 22 available, so we switched to allowing none.",
+      "Jobs wait in the database. The computer that holds the credentials connects out to pick them up.",
+      "Refinery can send material into Archive. An automated test catches changes that would let Archive call back into Refinery."
     ],
     "tags": [
       "FastAPI",
@@ -164,7 +163,7 @@ export const projects: Project[] = [
     "link": null,
     "fine": null,
     "diagram": "refinery",
-    "blurb": "A private reading pipeline and the library it feeds",
+    "blurb": "A private reading tool and the library it fills",
     "indexStatus": "Private",
     "indexStatusClass": ""
   },
@@ -174,13 +173,13 @@ export const projects: Project[] = [
     "statusClass": "",
     "status": "Private network",
     "name": "Assay",
-    "kind": "Company research from SEC filings, in plain English",
-    "body": "Assay reads SEC filings and daily prices, works out each company's last twelve months, and grades it against similar companies. It writes a brief a non-specialist can read, and keeps a watchlist, a journal and a paper-trading simulator beside it. It does not connect to a broker or place orders.",
-    "ai": "The arithmetic is Python. Claude writes the prose, run headless from an empty directory with every tool switched off, and a call is rejected unless the CLI reports no tools and no MCP servers. Any number in the write-up that cannot be matched to the filings it was given is flagged as unverified. Each brief stores the model that answered, the prompt hash and the cost.",
+    "kind": "Company research from SEC filings",
+    "body": "Assay uses a company's filings and daily share prices to compare it with similar businesses. It writes a short brief explaining the grade and flags figures it can't trace back to the filings it received. We use it privately for research and simulated trades. It does not connect to a broker or place orders.",
+    "ai": "Python calculates the figures. Claude writes the explanation with every tool switched off, and the job stops if the model starts with tools enabled. Each brief records which model and prompt produced it and what the call cost.",
     "notes": [
-      "The rules are data. Every threshold lives in a versioned table, and saving a change requires a written reason.",
-      "The runner on the Mac dials out to claim jobs. It never touches the database, and the server never reaches into the Mac.",
-      "A set of 42 hand-checked figures runs after every data build and has to pass in full."
+      "When we change a grading threshold, we save the old rule and record why we changed it.",
+      "The Mac requests the next job from the server. It has no direct database access.",
+      "After every data build, Assay checks its results against 42 figures we verified by hand. All 42 must match."
     ],
     "tags": [
       "FastAPI",
@@ -204,13 +203,13 @@ export const projects: Project[] = [
     "statusClass": "",
     "status": "Private, in daily use",
     "name": "Household OS",
-    "kind": "One family's operating system",
-    "body": "An invite-only app, on the web and iOS, built from twelve modules: deliveries, calendar, meals, vehicles, pets, documents and more, all feeding one home dashboard. The default rule is that AI is used to build it; AI at runtime is an exception each module has to ask for.",
-    "ai": "The assistant is Claude Haiku with five typed read tools and a six-turn cap. It never writes SQL. It reads through the signed-in person's own token, so row-level security limits the model exactly as it limits the app, and each answer returns the rows behind it.",
+    "kind": "One place for a family's deliveries, calendar and meals",
+    "body": "A family uses Household OS every day to keep track of deliveries, meals, vehicles, pets and documents. Forward an order email and the app drafts a delivery record for someone to review. The app is private and runs on the web and iOS.",
+    "ai": "The assistant can look up the same household records as the person asking the question, and no more. It can read records but never change them, and each answer includes the records it used. Most of the app runs without AI, and a feature has to justify using it.",
     "notes": [
-      "Forwarded order emails climb a cost ladder: a regex filter, a cheap classifier, then structured extraction, under a monthly cap.",
-      "Every model call reserves budget before it runs and settles after. An unknown model fails closed.",
-      "Anything the model drafts lands in a review queue. A person approves it before it becomes a record."
+      "A forwarded order can become a draft delivery. Someone in the household reviews it before it is saved.",
+      "A simple filter checks each forwarded email first. A low-cost classifier comes next, and the more expensive extraction step is saved for messages that need it.",
+      "Before a model runs, the app sets aside part of its monthly AI budget. It records the cost afterward and blocks models it doesn't recognize."
     ],
     "tags": [
       "React",
@@ -233,13 +232,13 @@ export const projects: Project[] = [
     "statusClass": "",
     "status": "Private, on one iPad",
     "name": "Little Room",
-    "kind": "A learning app with exactly one user",
-    "body": "Built for one three-year-old and installed on one iPad. She traces, matches, sorts, draws and plays music, in three languages, fully offline. She cannot read yet, so every control has to say what it does by its shape. Most of the spec lists things the app refuses to do, such as stars, streaks, and characters that miss you.",
-    "ai": "Nothing on the iPad calls a model, and the app never touches the network. Narration is generated ahead of time with a voice model and shipped as plain audio files, next to clips the family records themselves. Coding agents built the app against a spec made mostly of non-goals.",
+    "kind": "A learning app for one three-year-old",
+    "body": "Little Room runs offline on one iPad. Its player traces, matches, sorts, draws and plays music in three languages. She can't read yet, so every activity has to make sense from the pictures and controls alone. We left out stars, streaks and characters that say they miss you.",
+    "ai": "Nothing on the iPad calls a model. We make the narration ahead of time with a voice model and ship it as audio files, alongside recordings made by the family. Everything plays offline.",
     "notes": [
-      "The teaching logic is pure, seeded and clock-injected, so 609 tests run it without a screen.",
-      "A seeded shaky-hand test simulates 500 traced forms before any stroke data is trusted.",
-      "The black-marker test: black out every word on a screenshot, and every control and every round must still make sense."
+      "We black out every word on a screenshot and check whether the activity still makes sense.",
+      "One test simulates an unsteady hand tracing 500 shapes.",
+      "We can test how the activities behave without opening the app or touching an iPad."
     ],
     "tags": [
       "React",
@@ -261,13 +260,13 @@ export const projects: Project[] = [
     "statusClass": "live",
     "status": "Playable in the browser",
     "name": "Borough",
-    "kind": "A calm 3D city builder",
-    "body": "It runs in a browser tab, and traffic is the puzzle. About 93,000 lines of TypeScript, with the simulation kept strictly apart from everything that draws it.",
-    "ai": "No model runs in the game. The advisor is a rule engine and the traffic is classical simulation. The model's work was in the build, where coding agents follow written invariants and 312 test files tell them when they have broken one.",
+    "kind": "A calm city builder where traffic is the puzzle",
+    "body": "Build a city and watch the traffic move through it. Borough runs in a browser, so you can play it now.",
+    "ai": "No model runs in the game. The traffic follows a simulation, and the in-game advisor follows rules.",
     "notes": [
-      "The simulation never imports the renderer, so it stays deterministic and runs under test without a browser.",
-      "Trees, weather and the daily challenge are derived from hashes of tile coordinates and ticks, so none of them is stored.",
-      "Fixed caps on cars, pedestrians and particles are the performance budget, so cost does not grow with the city."
+      "We can run and test the city with the graphics turned off. The same starting conditions and inputs produce the same result.",
+      "Borough recreates details such as trees from their map coordinates, so it doesn't need to save every tree.",
+      "We limit how many cars, pedestrians and particles are active at once, to keep that part of the simulation manageable as the city grows."
     ],
     "tags": [
       "TypeScript",
@@ -283,7 +282,7 @@ export const projects: Project[] = [
     },
     "fine": null,
     "diagram": "borough",
-    "blurb": "A calm city builder where traffic is the puzzle",
+    "blurb": "Build a city and untangle its traffic, in your browser",
     "indexStatus": "Playable",
     "indexStatusClass": "live"
   },
@@ -293,13 +292,12 @@ export const projects: Project[] = [
     "statusClass": "build",
     "status": "Private playtest",
     "name": "Project Threshold",
-    "kind": "Co-op horror for two",
-    "body": "A two-player shooter for Mac and Windows, built in Godot, with an AI partner for playing alone. The simulation is authoritative and seeded, and it lives in plain script objects that never touch the engine's scene tree.",
-    "ai": "The partner is classical utility AI, not a language model, and it gets no special rules: it perceives what a player could and acts through the same intent a player sends. The language models were in the build, where parallel coding agents worked in waves under seven written invariants, followed by an adversarial review.",
+    "kind": "Co-op horror for two, with a partner for solo play",
+    "body": "Project Threshold is a shooter for Mac and Windows. Two people can play together. For solo play, a computer-controlled partner joins you. The partner can perceive only what a player could, and it uses the same controls to act. The game is in private playtesting.",
+    "ai": "The partner uses no language model. It weighs its available actions and chooses one.",
     "notes": [
-      "The same seed and the same intents always give the same state hash.",
-      "About 930 tests run headless, including a matrix of bots that plays each slice before it ships.",
-      "A hundred enemies simulate in about two milliseconds at the 95th percentile."
+      "We can replay the same actions from the same starting point and check that the simulation finishes in exactly the same state.",
+      "Before we ship a playable section, bots play through it as part of our automated tests."
     ],
     "tags": [
       "Godot 4",
@@ -320,57 +318,58 @@ export const projects: Project[] = [
 
 export const rules = [
   {
-    "n": "Rule 01",
-    "title": "No tools unless the job needs them",
-    "body": "Pipeline calls that only need to read run headless with every tool switched off. A run is rejected unless its startup record confirms that."
+    "n": "01",
+    "title": "We limit what each model can do",
+    "body": "In Assay, the model receives only the material for a company brief. The job stops if the model starts with tools enabled."
   },
   {
-    "n": "Rule 02",
-    "title": "Evidence or silence",
-    "body": "A claim carries a quote, a timestamp, a database row or a numbered citation. What cannot be supported is not shown."
+    "n": "02",
+    "title": "We show where an answer came from",
+    "body": "Soglio ties claims to timestamps in a home tour. My Race Analyst shows the queries behind a race answer. Assay flags figures it can't match to the filings."
   },
   {
-    "n": "Rule 03",
+    "n": "03",
     "title": "Code does the arithmetic",
-    "body": "Models read and write language. Gaps, ratios, scores and deal maths are computed by ordinary code and handed to the model as facts."
+    "body": "In My Race Analyst, software calculates the gap between drivers. The model explains the result."
   },
   {
-    "n": "Rule 04",
-    "title": "Measure before believing",
-    "body": "Eval banks, judge-agreement checks and blind bake-offs decide which model and which pipeline. Some ideas that looked good are on record as tested and dropped."
+    "n": "04",
+    "title": "We check the reviewer, too",
+    "body": "In My Race Analyst, we compare the AI reviewer's scores with human reviews. That tells us how much weight to give its judgment."
   },
   {
-    "n": "Rule 05",
-    "title": "A person approves the write",
-    "body": "The model drafts and proposes. A person decides whether the email goes out, the record is saved or the release ships."
+    "n": "05",
+    "title": "A person reviews proposed changes",
+    "body": "In Household OS, the app can draft a record from a forwarded email. Someone in the household decides whether to save it."
   },
   {
-    "n": "Rule 06",
-    "title": "Agents build under written rules",
-    "body": "Specs, decision records, invariants and tests come first. Coding agents open pull requests without production credentials, and a person merges."
+    "n": "06",
+    "title": "People control releases",
+    "body": "On Meridian, coding assistants can propose changes. They have no production credentials, and the owner signs each production release."
   }
 ]
 
 export const small = [
   {
     "kind": "Engine",
-    "title": "Ghost-replay race engine",
-    "body": "A deterministic, seedable engine that replays a real race around one car you control. A property test asserts it cannot read the lap it has not reached yet. My Race Analyst calls it as a tool."
+    "title": "Race replay engine",
+    "body": "Drive one car while the rest of a recorded race plays out around you. My Race Analyst uses this engine. We test that the replay can't read a lap before it gets there."
   },
   {
     "kind": "Monitoring",
     "title": "Host monitor",
-    "body": "Standard-library agents on macOS and Linux push metrics every two seconds to a small server on plain Postgres. A metric a platform cannot measure is reported as absent."
+    "body": "The monitor collects readings from macOS and Linux machines every two seconds. If a machine can't report a measurement, the monitor marks it as missing."
   },
   {
     "kind": "Template",
-    "title": "Product template",
-    "body": "The starting point for new products: sign-in, row-level security with a harness that fails the build on any leaky table, exact-size presigned uploads, and deletion tombstones written before the data goes."
+    "title": "Product starter kit",
+    "body": "Our new apps start with sign-in, file uploads and access controls. Automated tests check whether users can read data they shouldn't be able to see. The template records a deletion before removing the data."
   }
 ]
 
 export const D: Record<string, Diagram> = {
   assay: {
+      cap: "How filings, prices and grading rules produce a company brief",
       alt: 'A Mac runner claims jobs from a Postgres queue, reads SEC filings and prices, and runs headless Claude with no tools. Numbers in the write-up are checked against the filings. Results go back through the app, which applies versioned rules and stores append-only briefs and records.',
       n: [
         ['sec', 'SEC filings', 'bulk facts · 10-K text', 0, 0],
@@ -378,22 +377,23 @@ export const D: Record<string, Diagram> = {
         ['cl', 'claude -p', 'no tools · empty directory', 2, 0, 1],
         ['chk', 'Number check', 'unmatched figures flagged', 3, 0],
         ['px', 'Prices', 'end-of-day closes', 0, 1],
-        ['q', 'Job queue', 'Postgres · leased claims', 1, 1],
+        ['q', 'Job queue', 'Postgres · held by the app', 1, 1],
         ['app', 'App', 'FastAPI · React', 2, 1],
         ['rules', 'Rules', 'versioned · each with a why', 3, 1],
         ['ref', 'Reference set', '42 hand-checked figures', 1, 2],
         ['brief', 'Briefs', 'append-only', 2, 2],
         ['rec', 'Records', 'journal · verdicts', 3, 2]
       ],
-      e: [['sec', 'run'], ['px', 'run'], ['q', 'run', 'claims'], ['run', 'cl'], ['cl', 'chk'], ['chk', 'app', 'results'], ['app', 'q'], ['rules', 'app'], ['app', 'brief'], ['app', 'rec'], ['ref', 'q']]
+      e: [['sec', 'run'], ['px', 'run'], ['run', 'app', 'asks for jobs'], ['run', 'cl'], ['cl', 'chk'], ['chk', 'app', 'results'], ['app', 'q'], ['rules', 'app'], ['app', 'brief'], ['app', 'rec'], ['ref', 'q']]
     },
   isogon: {
+    cap: "Proposed design for planning and approving a change",
     alt: "Isogon Cloud architecture: a settings file in the customer's repository feeds a hosted console and planner, which puts signed jobs on a per-tenant queue. An agent in the customer's environment collects them, checks the customer's signature and applies them on their machine or AWS account. A drift assistant reads that environment and drafts fixes.",
     n: [
       ["repo", "Settings file", "in the customer's repo", 0, 0],
       ["console", "Console + planner", "hosted control plane", 1, 0],
       ["queue", "Job queue", "per tenant, signed jobs", 2, 0],
-      ["drift", "Drift assistant", "their key or a local model", 3, 0, 1],
+      ["drift", "Drift assistant", "planned · not built yet", 3, 0, 1],
       ["key", "Approval key", "held by the customer", 1, 1],
       ["agent", "Agent", "dials out, no inbound ports", 2, 1],
       ["env", "Their machine or AWS", "apps, data, backups", 3, 1],
@@ -401,6 +401,7 @@ export const D: Record<string, Diagram> = {
     e: [["repo", "console", "change"], ["console", "queue", "plan"], ["queue", "agent", "collects"], ["key", "agent", "signature"], ["agent", "env", "applies"], ["env", "drift", "reads"], ["drift", "queue", "drafts fix"]],
   },
     race: {
+      cap: "How a race question becomes a database query and an answer",
       alt: 'Web and iOS clients call a chat function, which runs a Claude tool loop over typed database tools. Results feed an evidence panel. Ingest jobs and a headless stewards pipeline fill the data plane.',
       n: [
         ['web', 'Web + iOS', 'React · Capacitor', 0, 0],
@@ -416,6 +417,7 @@ export const D: Record<string, Diagram> = {
       e: [['web', 'chat'], ['chat', 'claude'], ['claude', 'rpc', 'validated'], ['rpc', 'core'], ['rpc', 'ev', 'traces'], ['ev', 'web'], ['pred', 'web'], ['stew', 'ing'], ['ing', 'core']]
     },
     soglio: {
+      cap: "From a recorded walkthrough to a timestamped brief",
       alt: 'The iPhone uploads video and audio to storage. A FastAPI pipeline sends it to Whisper, Claude Haiku and Claude Sonnet, stores observations and briefs in Postgres, and the web app reads them.',
       n: [
         ['ios', 'iPhone capture', 'SwiftUI · ARKit', 0, 0],
@@ -430,6 +432,7 @@ export const D: Record<string, Diagram> = {
       e: [['ios', 'store'], ['store', 'api'], ['api', 'wh'], ['api', 'haiku', 'tool call'], ['api', 'son'], ['api', 'pg'], ['pg', 'web']]
     },
     borough: {
+      cap: "How the city simulation drives the game",
       alt: 'A pure TypeScript simulation feeds a Three.js renderer, a React HUD and JSON saves. The same build ships to the browser and an Electron desktop shell. Coding agents work on the simulation under written invariants.',
       n: [
         ['ag', 'Coding agents', 'written invariants', 0, 0, 1],
@@ -444,6 +447,7 @@ export const D: Record<string, Diagram> = {
       e: [['ag', 'sim', '312 test files'], ['adv', 'sim'], ['sim', 'ren'], ['sim', 'hud'], ['sim', 'save'], ['ren', 'web'], ['ren', 'desk']]
     },
     refinery: {
+      cap: "How a source becomes a searchable item in Archive",
       alt: 'Sources are polled into a Postgres job table. A Mac worker claims jobs, transcribes, runs headless Claude with no tools and local embeddings, and writes one way into Archive, which answers questions with citations.',
       n: [
         ['src', 'Sources', 'RSS · newsletters · inbox', 0, 0],
@@ -452,13 +456,14 @@ export const D: Record<string, Diagram> = {
         ['feed', 'Feed UI', 'FastAPI · htmx', 0, 1],
         ['jobs', 'Postgres', 'jobs · leased claims', 1, 1],
         ['mac', 'Mac worker', 'whisper.cpp · OCR', 2, 1],
-        ['cl', 'claude -p', 'no tools · JSON claims', 3, 1, 1],
+        ['cl', 'claude -p', 'no tools · statements, quotes', 3, 1, 1],
         ['arch', 'Archive', 'pgvector · PostgREST', 2, 2],
         ['ask', 'Grounded Ask', 'rank fusion · [n] cites', 3, 2, 1]
       ],
-      e: [['src', 'vm'], ['vm', 'jobs'], ['jobs', 'feed'], ['jobs', 'mac', 'claims'], ['mac', 'cl'], ['mac', 'emb'], ['mac', 'arch', 'one way'], ['arch', 'ask']]
+      e: [['src', 'vm'], ['vm', 'jobs'], ['jobs', 'feed'], ['jobs', 'mac', 'picks up job'], ['mac', 'cl'], ['mac', 'emb'], ['mac', 'arch', 'one way'], ['arch', 'ask']]
     },
     meridian: {
+      cap: "How a code change reaches staging and production",
       alt: 'Coding agents open pull requests into CI, which builds one image. Staging deploys on merge; production takes only a tag signed by the owner. Data is backed up to a locked vault with an offsite copy on the home rack. Compass reads everything.',
       n: [
         ['ag', 'Coding agents', 'no prod credentials', 0, 0, 1],
@@ -475,6 +480,7 @@ export const D: Record<string, Diagram> = {
       e: [['ag', 'ci', 'PRs'], ['ci', 'reg'], ['reg', 'stg'], ['reg', 'prod', 'digest'], ['own', 'prod', 'signs'], ['prod', 'data'], ['data', 'vault'], ['vault', 'rack'], ['prod', 'cmp']]
     },
     household: {
+      cap: "What the assistant can read and how a draft gets approved",
       alt: 'Clients call an assistant function that runs Claude Haiku with read tools under the user\'s own token against Postgres with row-level security. Forwarded email goes through an ingest ladder into a review queue, under a budget guard.',
       n: [
         ['cli', 'Web + iOS', 'React · Capacitor', 0, 0],
@@ -483,17 +489,18 @@ export const D: Record<string, Diagram> = {
         ['db', 'Postgres + RLS', '12 modules', 1, 1],
         ['q', 'Review queue', 'a person approves', 2, 1],
         ['mail', 'Forwarded email', 'inbound webhook', 0, 2],
-        ['ing', 'Ingest ladder', 'regex → classifier → LLM', 1, 2, 1],
+        ['ing', 'Email processing', 'regex → classifier → LLM', 1, 2, 1],
         ['bud', 'Budget guard', 'reserve, then settle', 2, 2]
       ],
-      e: [['cli', 'as'], ['as', 'hk'], ['as', 'db', 'RLS-scoped'], ['mail', 'ing'], ['ing', 'q', 'drafts'], ['q', 'db'], ['ing', 'bud']]
+      e: [['cli', 'as'], ['as', 'hk'], ['as', 'db', 'their permissions'], ['mail', 'ing'], ['ing', 'q', 'drafts'], ['q', 'db'], ['ing', 'bud']]
     },
     threshold: {
+      cap: "How players and computer partners act in the same simulation",
       alt: 'The Godot client and the AI partner both act only through an intent, which drives a seeded authoritative simulation hosted by a dedicated server. A headless harness tests it; coding agents work in waves under invariants.',
       n: [
         ['cl', 'Godot client', 'predicts · interpolates', 0, 0],
         ['srv', 'Dedicated server', 'headless · DTLS', 2, 0],
-        ['int', 'ActorIntent', 'the only way to act', 1, 1],
+        ['int', 'ActorIntent', 'player or partner actions', 1, 1],
         ['sim', 'Authoritative sim', '30 Hz · seeded', 2, 1],
         ['hash', 'state_hash()', 'same seed, same result', 3, 1],
         ['bot', 'AI partner', 'utility AI · no LLM', 0, 2],
@@ -503,6 +510,7 @@ export const D: Record<string, Diagram> = {
       e: [['cl', 'int'], ['bot', 'int', 'same rules'], ['int', 'sim'], ['srv', 'sim', 'hosts'], ['sim', 'hash'], ['test', 'sim'], ['ag', 'test']]
     },
     room: {
+      cap: "How activities and recorded voices work offline",
       alt: 'Content packs drive pure teaching logic, which drives the iPad interface and an on-device store. A voice model generates narration at build time; with family recordings it becomes audio files played by the sound engine. Shaky-hand tests exercise the logic.',
       n: [
         ['pk', 'Content packs', 'strokes · 3 languages', 0, 0],
