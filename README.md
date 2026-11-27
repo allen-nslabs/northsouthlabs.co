@@ -73,6 +73,7 @@ Each of the four clips in `public/shots/` is a short silent MP4 with a WebP post
 - **Borough:** the `grown` city from `tools/city.html` at 4,500 ticks, saved and loaded into the
   real game on the dev server, then run at 5x with a slow camera orbit.
 - **Little Room:** the game's own dev server (web build, which carries no names or family photos), played by a Playwright script: trace a circle, play the chimes, pack the picnic.
+- **Assay:** a scratch copy of the dev database with the verdict table emptied, served locally; the Ideas list filtered to outside the lanes, then one company brief. The copy was dropped afterwards.
 - **Refinery & Archive:** the two running services, read-only: the scored list, a repo search, one item, an Archive search.
 - **Meridian:** Compass on its own synthetic fixtures, with host names, key ids and paths blurred before paint.
 - **Household OS:** the app's `/design` harness on invented fixture data, with every item, event and money figure blurred.

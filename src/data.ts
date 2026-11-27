@@ -169,6 +169,36 @@ export const projects: Project[] = [
     "indexStatusClass": ""
   },
   {
+    "id": "assay",
+    "label": "Internal tools",
+    "statusClass": "",
+    "status": "Private network",
+    "name": "Assay",
+    "kind": "Company research from SEC filings, in plain English",
+    "body": "Assay reads SEC filings and daily prices, works out each company's last twelve months, and grades it against similar companies. It writes a brief a non-specialist can read, and keeps a watchlist, a journal and a paper-trading simulator beside it. It does not connect to a broker or place orders.",
+    "ai": "The arithmetic is Python. Claude writes the prose, run headless from an empty directory with every tool switched off, and a call is rejected unless the CLI reports no tools and no MCP servers. Any number in the write-up that cannot be matched to the filings it was given is flagged as unverified. Each brief stores the model that answered, the prompt hash and the cost.",
+    "notes": [
+      "The rules are data. Every threshold lives in a versioned table, and saving a change requires a written reason.",
+      "The runner on the Mac dials out to claim jobs. It never touches the database, and the server never reaches into the Mac.",
+      "A set of 42 hand-checked figures runs after every data build and has to pass in full."
+    ],
+    "tags": [
+      "FastAPI",
+      "React",
+      "Postgres",
+      "Alembic",
+      "launchd",
+      "SEC EDGAR",
+      "claude -p"
+    ],
+    "link": null,
+    "fine": "The clip shows grades computed from public SEC data. Assay is a private research tool, and nothing in it is investment advice.",
+    "diagram": "assay",
+    "blurb": "Company research from SEC filings, graded and explained",
+    "indexStatus": "Private",
+    "indexStatusClass": ""
+  },
+  {
     "id": "household",
     "label": "Product",
     "statusClass": "",
@@ -340,6 +370,23 @@ export const small = [
 ]
 
 export const D: Record<string, Diagram> = {
+  assay: {
+      alt: 'A Mac runner claims jobs from a Postgres queue, reads SEC filings and prices, and runs headless Claude with no tools. Numbers in the write-up are checked against the filings. Results go back through the app, which applies versioned rules and stores append-only briefs and records.',
+      n: [
+        ['sec', 'SEC filings', 'bulk facts · 10-K text', 0, 0],
+        ['run', 'Mac runner', 'launchd · dials out', 1, 0],
+        ['cl', 'claude -p', 'no tools · empty directory', 2, 0, 1],
+        ['chk', 'Number check', 'unmatched figures flagged', 3, 0],
+        ['px', 'Prices', 'end-of-day closes', 0, 1],
+        ['q', 'Job queue', 'Postgres · leased claims', 1, 1],
+        ['app', 'App', 'FastAPI · React', 2, 1],
+        ['rules', 'Rules', 'versioned · each with a why', 3, 1],
+        ['ref', 'Reference set', '42 hand-checked figures', 1, 2],
+        ['brief', 'Briefs', 'append-only', 2, 2],
+        ['rec', 'Records', 'journal · verdicts', 3, 2]
+      ],
+      e: [['sec', 'run'], ['px', 'run'], ['q', 'run', 'claims'], ['run', 'cl'], ['cl', 'chk'], ['chk', 'app', 'results'], ['app', 'q'], ['rules', 'app'], ['app', 'brief'], ['app', 'rec'], ['ref', 'q']]
+    },
   isogon: {
     alt: "Isogon Cloud architecture: a settings file in the customer's repository feeds a hosted console and planner, which puts signed jobs on a per-tenant queue. An agent in the customer's environment collects them, checks the customer's signature and applies them on their machine or AWS account. A drift assistant reads that environment and drafts fixes.",
     n: [
