@@ -367,6 +367,15 @@ export const small = [
   }
 ]
 
+/** The person behind the studio, shown beside the contact link. */
+export const about = {
+  name: 'Allen',
+  body: [
+    'North South Labs is my studio. I have spent about 20 years in enterprise infrastructure: storage, backup, virtualization, networking and security.',
+    'These projects started as tools and games I wanted for myself and my family. I now help other people bring their own ideas to life the same way.',
+  ],
+}
+
 export const D: Record<string, Diagram> = {
   assay: {
       cap: "How filings, prices and grading rules produce a company brief",

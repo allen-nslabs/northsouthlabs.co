@@ -1,6 +1,6 @@
 import { createElement, useEffect, useRef, useState, type ReactNode } from 'react'
 import { motion } from 'motion/react'
-import { projects, rules, small, type Project } from './data'
+import { projects, rules, small, type Project, about } from './data'
 import { Plate } from './Diagram'
 import { reduceMotion, useContours, useInViewOnce } from './hooks'
 import { Safari } from '@/components/ui/safari'
@@ -114,8 +114,9 @@ function Hero() {
         </p>
         <div className="stats">
           <div><strong>{reduceMotion ? projects.length : <NumberTicker value={projects.length} delay={0.7} className={tick} />}</strong><span className="mono">Projects</span></div>
-          <div><strong>{reduceMotion ? 2 : <NumberTicker value={2} delay={0.7} className={tick} />}</strong><span className="mono">Open to try</span></div>
-          <div><strong>{reduceMotion ? 1 : <NumberTicker value={1} delay={0.7} className={tick} />}</strong><span className="mono">By invitation</span></div>
+          <div><strong>{reduceMotion ? 3 : <NumberTicker value={3} delay={0.7} className={tick} />}</strong><span className="mono">Live today</span></div>
+          <div><strong>{reduceMotion ? '4,700' : <NumberTicker value={4700} delay={0.7} className={tick} />}+</strong><span className="mono">Commits</span></div>
+          <div><strong>{reduceMotion ? '3,200' : <NumberTicker value={3200} delay={0.7} className={tick} />}+</strong><span className="mono">Automated tests</span></div>
         </div>
       </div>
     </section>
@@ -383,8 +384,17 @@ export default function App() {
         <section className="contact" id="contact">
           <div className="wrap">
             <p className="mono">Contact</p>
-            <h2>Talk to us about a project.</h2>
-            <a className="cta" href="mailto:hello@northsouthlabs.co">hello@northsouthlabs.co <span aria-hidden="true">→</span></a>
+            <div className="contact-grid">
+              <div>
+                <h2>Talk to us about a project.</h2>
+                <a className="cta" href="mailto:hello@northsouthlabs.co">hello@northsouthlabs.co <span aria-hidden="true">→</span></a>
+              </div>
+              <div className="about">
+                <span className="mono">Who is behind it</span>
+                <h3>{about.name}</h3>
+                {about.body.map((t) => <p key={t}>{t}</p>)}
+              </div>
+            </div>
           </div>
         </section>
       </main>
