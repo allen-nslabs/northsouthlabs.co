@@ -78,69 +78,6 @@ export const projects: Project[] = [
     "indexStatusClass": "live"
   },
   {
-    "id": "borough",
-    "label": "Game",
-    "statusClass": "live",
-    "status": "Playable in the browser",
-    "name": "Borough",
-    "kind": "A calm 3D city builder",
-    "body": "It runs in a browser tab, and traffic is the puzzle. About 93,000 lines of TypeScript, with the simulation kept strictly apart from everything that draws it.",
-    "ai": "No model runs in the game. The advisor is a rule engine and the traffic is classical simulation. The model's work was in the build, where coding agents follow written invariants and 312 test files tell them when they have broken one.",
-    "notes": [
-      "The simulation never imports the renderer, so it stays deterministic and runs under test without a browser.",
-      "Trees, weather and the daily challenge are derived from hashes of tile coordinates and ticks, so none of them is stored.",
-      "Fixed caps on cars, pedestrians and particles are the performance budget, so cost does not grow with the city."
-    ],
-    "tags": [
-      "TypeScript",
-      "Three.js",
-      "React",
-      "zustand",
-      "Electron",
-      "CloudFront"
-    ],
-    "link": {
-      "href": "https://borough.nslbuild.dev/",
-      "text": "Play Borough"
-    },
-    "fine": null,
-    "diagram": "borough",
-    "blurb": "A calm city builder where traffic is the puzzle",
-    "indexStatus": "Playable",
-    "indexStatusClass": "live"
-  },
-  {
-    "id": "refinery",
-    "label": "Internal tools",
-    "statusClass": "",
-    "status": "Private network",
-    "name": "Refinery & Archive",
-    "kind": "A reading pipeline, and the library it feeds",
-    "body": "Refinery follows a short list of trusted sources, transcribes and analyzes what they publish, and lets one reader question it. What is worth keeping crosses, one way, into Archive: a permanent library with search and grounded answers.",
-    "ai": "Analysis is headless Claude with every tool switched off, run from an empty directory. It returns structured claims with verbatim evidence, and a claim whose quote cannot be matched in the source is marked as a hallucination. Embeddings come from a local model. Archive answers with numbered citations over a three-arm rank fusion.",
-    "notes": [
-      "An allowlist of nothing replaced a denylist that, when measured, still left 22 tools open.",
-      "The database is the message bus. The worker that holds the credentials dials out and never listens.",
-      "The two systems share a written contract, and a test fails if Archive ever gains a way to call back."
-    ],
-    "tags": [
-      "FastAPI",
-      "htmx",
-      "Postgres",
-      "pgvector",
-      "whisper.cpp",
-      "Ollama",
-      "claude -p",
-      "PostgREST"
-    ],
-    "link": null,
-    "fine": null,
-    "diagram": "refinery",
-    "blurb": "A private reading pipeline and the library it feeds",
-    "indexStatus": "Private",
-    "indexStatusClass": ""
-  },
-  {
     "id": "meridian",
     "label": "Infrastructure",
     "statusClass": "",
@@ -201,6 +138,37 @@ export const projects: Project[] = [
     "indexStatusClass": "build"
   },
   {
+    "id": "refinery",
+    "label": "Internal tools",
+    "statusClass": "",
+    "status": "Private network",
+    "name": "Refinery & Archive",
+    "kind": "A reading pipeline, and the library it feeds",
+    "body": "Refinery follows a short list of trusted sources, transcribes and analyzes what they publish, and lets one reader question it. What is worth keeping crosses, one way, into Archive: a permanent library with search and grounded answers.",
+    "ai": "Analysis is headless Claude with every tool switched off, run from an empty directory. It returns structured claims with verbatim evidence, and a claim whose quote cannot be matched in the source is marked as a hallucination. Embeddings come from a local model. Archive answers with numbered citations over a three-arm rank fusion.",
+    "notes": [
+      "An allowlist of nothing replaced a denylist that, when measured, still left 22 tools open.",
+      "The database is the message bus. The worker that holds the credentials dials out and never listens.",
+      "The two systems share a written contract, and a test fails if Archive ever gains a way to call back."
+    ],
+    "tags": [
+      "FastAPI",
+      "htmx",
+      "Postgres",
+      "pgvector",
+      "whisper.cpp",
+      "Ollama",
+      "claude -p",
+      "PostgREST"
+    ],
+    "link": null,
+    "fine": null,
+    "diagram": "refinery",
+    "blurb": "A private reading pipeline and the library it feeds",
+    "indexStatus": "Private",
+    "indexStatusClass": ""
+  },
+  {
     "id": "household",
     "label": "Product",
     "statusClass": "",
@@ -230,6 +198,66 @@ export const projects: Project[] = [
     "indexStatusClass": ""
   },
   {
+    "id": "little-room",
+    "label": "Game",
+    "statusClass": "",
+    "status": "Private, on one iPad",
+    "name": "Little Room",
+    "kind": "A learning app with exactly one user",
+    "body": "Built for one three-year-old and installed on one iPad. She traces, matches, sorts, draws and plays music, in three languages, fully offline. She cannot read yet, so every control has to say what it does by its shape. Most of the spec lists things the app refuses to do, such as stars, streaks, and characters that miss you.",
+    "ai": "Nothing on the iPad calls a model, and the app never touches the network. Narration is generated ahead of time with a voice model and shipped as plain audio files, next to clips the family records themselves. Coding agents built the app against a spec made mostly of non-goals.",
+    "notes": [
+      "The teaching logic is pure, seeded and clock-injected, so 609 tests run it without a screen.",
+      "A seeded shaky-hand test simulates 500 traced forms before any stroke data is trusted.",
+      "The black-marker test: black out every word on a screenshot, and every control and every round must still make sense."
+    ],
+    "tags": [
+      "React",
+      "TypeScript",
+      "Canvas",
+      "Web Audio",
+      "Capacitor"
+    ],
+    "link": null,
+    "fine": null,
+    "diagram": "room",
+    "blurb": "A learning app built for one three-year-old",
+    "indexStatus": "Private",
+    "indexStatusClass": ""
+  },
+  {
+    "id": "borough",
+    "label": "Game",
+    "statusClass": "live",
+    "status": "Playable in the browser",
+    "name": "Borough",
+    "kind": "A calm 3D city builder",
+    "body": "It runs in a browser tab, and traffic is the puzzle. About 93,000 lines of TypeScript, with the simulation kept strictly apart from everything that draws it.",
+    "ai": "No model runs in the game. The advisor is a rule engine and the traffic is classical simulation. The model's work was in the build, where coding agents follow written invariants and 312 test files tell them when they have broken one.",
+    "notes": [
+      "The simulation never imports the renderer, so it stays deterministic and runs under test without a browser.",
+      "Trees, weather and the daily challenge are derived from hashes of tile coordinates and ticks, so none of them is stored.",
+      "Fixed caps on cars, pedestrians and particles are the performance budget, so cost does not grow with the city."
+    ],
+    "tags": [
+      "TypeScript",
+      "Three.js",
+      "React",
+      "zustand",
+      "Electron",
+      "CloudFront"
+    ],
+    "link": {
+      "href": "https://borough.nslbuild.dev/",
+      "text": "Play Borough"
+    },
+    "fine": null,
+    "diagram": "borough",
+    "blurb": "A calm city builder where traffic is the puzzle",
+    "indexStatus": "Playable",
+    "indexStatusClass": "live"
+  },
+  {
     "id": "threshold",
     "label": "Game",
     "statusClass": "build",
@@ -257,34 +285,6 @@ export const projects: Project[] = [
     "blurb": "A two-player co-op horror shooter",
     "indexStatus": "Playtest",
     "indexStatusClass": "build"
-  },
-  {
-    "id": "little-room",
-    "label": "Game",
-    "statusClass": "",
-    "status": "Private, on one iPad",
-    "name": "Little Room",
-    "kind": "A learning app with exactly one user",
-    "body": "Built for one three-year-old and installed on one iPad. She traces, matches, sorts, draws and plays music, in three languages, fully offline. She cannot read yet, so every control has to say what it does by its shape. Most of the spec lists things the app refuses to do, such as stars, streaks, and characters that miss you.",
-    "ai": "Nothing on the iPad calls a model, and the app never touches the network. Narration is generated ahead of time with a voice model and shipped as plain audio files, next to clips the family records themselves. Coding agents built the app against a spec made mostly of non-goals.",
-    "notes": [
-      "The teaching logic is pure, seeded and clock-injected, so 609 tests run it without a screen.",
-      "A seeded shaky-hand test simulates 500 traced forms before any stroke data is trusted.",
-      "The black-marker test: black out every word on a screenshot, and every control and every round must still make sense."
-    ],
-    "tags": [
-      "React",
-      "TypeScript",
-      "Canvas",
-      "Web Audio",
-      "Capacitor"
-    ],
-    "link": null,
-    "fine": null,
-    "diagram": "room",
-    "blurb": "A learning app built for one three-year-old",
-    "indexStatus": "Private",
-    "indexStatusClass": ""
   }
 ]
 
