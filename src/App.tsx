@@ -92,7 +92,7 @@ function Nav() {
 function Hero() {
   const canvas = useRef<HTMLCanvasElement>(null)
   useContours(canvas)
-  const title = 'Applied AI, built for real use.'
+  const title = 'We turn ideas into working software, with AI.'
   const words = title.split(' ')
   const tick = 'text-inherit dark:text-inherit tracking-[inherit]'
   return (
@@ -108,9 +108,9 @@ function Hero() {
           ))}
         </h1>
         <p className="lede">
-          Explore a race analyst that works from lap times, an iPhone app for comparing home tours, and a city builder you can play
-          in your browser. Several of these projects use AI to answer questions about a recording, a race or a set of documents.
-          Each one has a demo and a closer look at how we built it.
+          These ten apps and games began as our own ideas: a race analyst that works from lap times, an iPhone app for comparing home
+          tours, a city builder you can play in your browser. Each one has a demo and a closer look at how we used AI to build it.
+          If you have an idea of your own, we can help bring it to life the same way.
         </p>
         <div className="stats">
           <div><strong>{reduceMotion ? projects.length : <NumberTicker value={projects.length} delay={0.7} className={tick} />}</strong><span className="mono">Projects</span></div>
@@ -383,7 +383,7 @@ export default function App() {
         <section className="contact" id="contact">
           <div className="wrap">
             <p className="mono">Contact</p>
-            <h2>Contact North South Labs.</h2>
+            <h2>Talk to us about a project.</h2>
             <a className="cta" href="mailto:hello@northsouthlabs.co">hello@northsouthlabs.co <span aria-hidden="true">→</span></a>
           </div>
         </section>
