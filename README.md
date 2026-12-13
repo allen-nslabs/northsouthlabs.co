@@ -41,17 +41,23 @@ restore the alias — pushing depends on it.
 
 ## Project Threshold downloads
 
-`public/threshold.html` is an unlisted (noindex, not linked, not in the sitemap) playtest download
-page at `/threshold`. Unlisted is not private: anyone with the link can download. The zips
-are too big for git, so they live in the public Vercel Blob store `threshold-builds`
-(connected to the development environment only, so its read-write token is only in the
-gitignored `.env.local`). `vercel.json` redirects `/threshold/mac` and `/threshold/windows`
-to the current build with temporary redirects. For a new build, upload it under a new
-`threshold/<version>/` path, then update the two redirects, the version line and the
-checksums on the page:
+`public/threshold.html` serves the unlisted playtest page at `/threshold`. Builds are public
+and discoverable on [GitHub Releases](https://github.com/allen-nslabs/project-threshold-releases/releases).
+The public repository contains only a README. Keep the game source and its history private.
 
-    set -a; . ./.env.local; set +a; unset VERCEL_OIDC_TOKEN
-    vercel blob put <zip> --access public --pathname threshold/<version>/<zip> --multipart true
+To publish a playtest, run `python3 tools/ledger_check.py --public` in the game project.
+Stage only the approved Mac and Windows ZIPs in a separate directory. Give each ZIP
+a unique versioned filename. From that directory, set the new tag and filenames, then run
+
+    shasum -a 256 "$mac" "$windows" > SHA256SUMS.txt
+    shasum -a 256 -c SHA256SUMS.txt
+    gh release create "$tag" -R allen-nslabs/project-threshold-releases --draft "$mac" "$windows" SHA256SUMS.txt
+
+Review the draft and publish it. Verify both assets download anonymously and match
+the hashes. Pin the temporary `/threshold/mac` and `/threshold/windows` redirects in
+`vercel.json` to the new release asset URLs. Update the version, filenames, sizes,
+installation command and hashes in `public/threshold.html` in the same commit.
+After deployment, verify both site links against `SHA256SUMS.txt`.
 
 ## Editing
 
