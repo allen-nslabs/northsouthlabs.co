@@ -7,12 +7,12 @@
   "redirects": [
     {
       "source": "/threshold/mac",
-      "destination": "https://asbjmdodbigiknoq.public.blob.vercel-storage.com/threshold/0.3.1-playtest2/ProjectThreshold-0.3.1-macos.zip",
+      "destination": "https://asbjmdodbigiknoq.public.blob.vercel-storage.com/threshold/0.3.1-playtest3/ProjectThreshold-0.3.1-playtest3-macos.zip",
       "permanent": false
     },
     {
       "source": "/threshold/windows",
-      "destination": "https://asbjmdodbigiknoq.public.blob.vercel-storage.com/threshold/0.3.1-playtest2/ProjectThreshold-0.3.1-windows-x64.zip",
+      "destination": "https://asbjmdodbigiknoq.public.blob.vercel-storage.com/threshold/0.3.1-playtest3/ProjectThreshold-0.3.1-playtest3-windows-x64.zip",
       "permanent": false
     }
   ],

@@ -40,17 +40,21 @@
 <main>
   <p class="eyebrow">NORTH SOUTH LABS</p>
   <h1>Project Threshold</h1>
-  <p>A two-player co-op horror shooter. This is an early playtest build: four levels, unsigned, and rough in places.</p>
+  <p>A four-level co-op horror shooter for two players or one player with an AI partner. Playtest 3 adds clearer lighting, new armor and door models, and sound that changes as you move between rooms.</p>
 
   <div class="downloads">
     <a class="cta" href="/threshold/mac">Download for Mac <span aria-hidden="true">↓</span></a>
     <a class="cta secondary" href="/threshold/windows">Windows (untested)</a>
   </div>
-  <p class="meta">Version 0.3.1 playtest 2 · Mac 211 MB (Apple Silicon and Intel) · Windows 189 MB</p>
+  <p class="meta">Version 0.3.1 · Playtest 3 · Mac 211 MB (Apple Silicon and Intel) · Windows 189 MB</p>
 
   <h2>Mac</h2>
-  <p>The app isn't notarized, so macOS will block it on first open. After the download finishes, paste this into Terminal:</p>
-  <pre><code>cd ~/Downloads &amp;&amp; unzip -oq ProjectThreshold-0.3.1-macos.zip -d Threshold-0.3.1 &amp;&amp; xattr -dr com.apple.quarantine Threshold-0.3.1 &amp;&amp; open "Threshold-0.3.1/Project Threshold.app"</code></pre>
+  <p>Keep the ZIP in Downloads. Run this in Terminal to verify the file, extract it into its own folder, and open the game.</p>
+  <pre><code>cd ~/Downloads &amp;&amp;
+echo '9a74501019c2f0defd7b6501c2576156d6a8826584ad913f32e9ab07fd0e204f  ProjectThreshold-0.3.1-playtest3-macos.zip' | shasum -a 256 -c - &amp;&amp;
+ditto -x -k ProjectThreshold-0.3.1-playtest3-macos.zip Threshold-Playtest-3 &amp;&amp;
+open "Threshold-Playtest-3/Project Threshold.app"</code></pre>
+  <p>This playtest is ad-hoc signed and has no Apple notarization. If macOS blocks it, review <a href="https://support.apple.com/en-us/102445">Apple’s guidance on opening apps</a>.</p>
 
   <h2>Before you play</h2>
   <ul>
@@ -60,8 +64,8 @@
   </ul>
 
   <h2>Checksums (SHA-256)</h2>
-  <pre><code>fbcbcae1d84d91a2f3a5f035b82cc23988b96926bab839bf5f49cddef03bfc59  ProjectThreshold-0.3.1-macos.zip
-75c2349cef23350e3c88e677298df42e495297ce8432afe871c80ea1021b6ef1  ProjectThreshold-0.3.1-windows-x64.zip</code></pre>
+  <pre><code>9a74501019c2f0defd7b6501c2576156d6a8826584ad913f32e9ab07fd0e204f  ProjectThreshold-0.3.1-playtest3-macos.zip
+dd07c945eccf0dccb5a000fa373990830907c80ca3a43bc8e1923db334377274  ProjectThreshold-0.3.1-playtest3-windows-x64.zip</code></pre>
 
   <footer>Sound effects include Freedoom (BSD-3-Clause) and CC0 recordings; full credits and licences ship inside the game. &copy; 2026 North South Labs LLC</footer>
 </main>
