@@ -14,6 +14,11 @@
       "source": "/threshold/windows",
       "destination": "https://github.com/allen-nslabs/project-threshold-releases/releases/download/v0.4.3-playtest5/ProjectThreshold-0.4.3-playtest5-windows-x64.zip",
       "permanent": false
+    },
+    {
+      "source": "/yellow-shift/mac",
+      "destination": "/yellow-shift-files/YellowShift-0.1.0-mac.zip",
+      "permanent": false
     }
   ],
   "headers": [
@@ -32,6 +37,15 @@
     },
     {
       "source": "/threshold(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/yellow-shift(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",

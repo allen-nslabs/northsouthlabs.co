@@ -59,6 +59,12 @@ the hashes. Pin the temporary `/threshold/mac` and `/threshold/windows` redirect
 installation command and hashes in `public/threshold.html` in the same commit.
 After deployment, verify both site links against `SHA256SUMS.txt`.
 
+## Yellow Shift playtest
+
+The unlisted page at `/yellow-shift` serves a small offline Mac test bundle. Both demos use WebGL 2 in Chrome. The stable `/yellow-shift/mac` redirect and the download button target the same versioned ZIP under `public/yellow-shift-files`. The ZIP is small enough to serve directly. No separate release repository is required. The page, media and ZIP are public to anyone with the link once deployed. The robots header only discourages indexing.
+
+Build the allowlisted ZIP with `mac_release.py` in the Yellow Shift nightlife project. For each new version, replace the ZIP and its SHA-256 file, update the filename, hash and size in `public/yellow-shift.html` and update the redirect together. Exclude development archives, raw data and working files. Run `npm run build`, verify the actual download and test the two extracted HTML files offline. Confirm public distribution before pushing these files to main.
+
 ## Editing
 
     npm install
