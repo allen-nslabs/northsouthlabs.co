@@ -7,12 +7,12 @@
   "redirects": [
     {
       "source": "/threshold/mac",
-      "destination": "https://github.com/allen-nslabs/project-threshold-releases/releases/download/v0.3.4-playtest4/ProjectThreshold-0.3.4-playtest4-macos.zip",
+      "destination": "https://github.com/allen-nslabs/project-threshold-releases/releases/download/v0.4.0-playtest5/ProjectThreshold-0.4.0-playtest5-macos.zip",
       "permanent": false
     },
     {
       "source": "/threshold/windows",
-      "destination": "https://github.com/allen-nslabs/project-threshold-releases/releases/download/v0.3.4-playtest4/ProjectThreshold-0.3.4-playtest4-windows-x64.zip",
+      "destination": "https://github.com/allen-nslabs/project-threshold-releases/releases/download/v0.4.0-playtest5/ProjectThreshold-0.4.0-playtest5-windows-x64.zip",
       "permanent": false
     }
   ],
