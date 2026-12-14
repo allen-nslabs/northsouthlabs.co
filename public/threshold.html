@@ -41,39 +41,40 @@
   <p class="eyebrow">NORTH SOUTH LABS</p>
   <h1>Project Threshold</h1>
   <p>Explore four levels of a failing research facility with a friend or an AI partner. In Playtest 5, cold light spills across abandoned lab benches, creatures lean into turns, and footsteps echo differently as a corridor opens into a hall.</p>
-  <p>Choose Enhanced retro with Medium or High graphics quality for worn surfaces and extra creature detail. High adds drifting mist around damaged equipment. The gameplay is unchanged, and your existing saves carry over.</p>
+  <p>Choose Enhanced retro with Medium or High graphics quality for worn surfaces and extra creature detail. High adds drifting mist around damaged equipment. Your existing saves carry over.</p>
+  <p>Build 0.4.3 fixes shutdown warnings and keeps partner pings and hazard cues visible when you change graphics settings. Both players should update.</p>
   <div class="downloads">
     <a class="cta" href="/threshold/mac">Download for Mac <span aria-hidden="true">↓</span></a>
     <a class="cta secondary" href="/threshold/windows">Download for Windows <span aria-hidden="true">↓</span></a>
   </div>
-  <p class="meta">Version 0.4.0 · Playtest 5 · Mac 212 MB (Apple Silicon and Intel) · Windows 189 MB</p>
+  <p class="meta">Version 0.4.3 · Playtest 5 · Mac 212 MB (Apple Silicon and Intel) · Windows 189 MB</p>
 
   <h2>Mac</h2>
   <p>Keep the ZIP in Downloads. Run this in Terminal to verify the file, extract it into its own folder, and open the game.</p>
   <pre><code>cd ~/Downloads &amp;&amp;
-echo '35f890ff4ca7a2d489d8f70a669f3fc10fe2f9239d8c67088502cd55a0383141  ProjectThreshold-0.4.0-playtest5-macos.zip' | shasum -a 256 -c - &amp;&amp;
-ditto -x -k ProjectThreshold-0.4.0-playtest5-macos.zip Threshold-0.4.0 &amp;&amp;
-open "Threshold-0.4.0/Project Threshold.app"</code></pre>
+echo 'd42ad062765b04e2ca6531c0223db89195357c7a9207af1c91073879cb1ee5ef  ProjectThreshold-0.4.3-playtest5-macos.zip' | shasum -a 256 -c - &amp;&amp;
+ditto -x -k ProjectThreshold-0.4.3-playtest5-macos.zip Threshold-0.4.3 &amp;&amp;
+open "Threshold-0.4.3/Project Threshold.app"</code></pre>
   <p>Metal is now the default on Mac. After the first launch, open the app directly from the extracted folder.</p>
   <p>This playtest is ad-hoc signed and has no Apple notarization. If macOS blocks it, review <a href="https://support.apple.com/en-us/102445">Apple’s guidance on opening apps</a>.</p>
 
   <h2>Windows</h2>
   <p>Save the ZIP to Downloads. In PowerShell, verify the file and extract it to its own folder.</p>
-  <pre><code>$zip = Join-Path $HOME 'Downloads\ProjectThreshold-0.4.0-playtest5-windows-x64.zip'
-if ((Get-FileHash -Algorithm SHA256 -LiteralPath $zip).Hash -ne '21858dbc70146132a5637bacf098025d6279399f195093e970d90e93784bd2ca') { throw 'Download mismatch. Stop here.' }
-Expand-Archive -LiteralPath $zip -DestinationPath "$HOME\Downloads\Threshold-0.4.0"</code></pre>
+  <pre><code>$zip = Join-Path $HOME 'Downloads\ProjectThreshold-0.4.3-playtest5-windows-x64.zip'
+if ((Get-FileHash -Algorithm SHA256 -LiteralPath $zip).Hash -ne '8f99d683023206ed6de36fc9c49f93c45b2b185fb97cd2596aa52b2227988924') { throw 'Download mismatch. Stop here.' }
+Expand-Archive -LiteralPath $zip -DestinationPath "$HOME\Downloads\Threshold-0.4.3"</code></pre>
   <p>Open the extracted folder and launch <strong>Threshold.exe</strong>. This build is unsigned. We tested solo play, local co-op, software rendering and the audio mix on Windows. We still need to check a physical Windows PC and a live session with a Mac.</p>
 
   <h2>Before you play</h2>
   <ul>
-    <li>Both players should see <strong>Playtest 5 · Build 0.4.0</strong> in the main menu or pause menu.</li>
+    <li>Both players should see <strong>Playtest 5 · Build 0.4.3</strong> in the main menu or pause menu.</li>
     <li>Open Co-op setup to try the ping and revive sounds. Standard toughness gives you two hits. Very tough gives you four.</li>
     <li>Open the field log from the pause menu. Press F8 to save a local problem report with frame timings.</li>
   </ul>
 
   <h2>Checksums (SHA-256)</h2>
-  <pre><code>35f890ff4ca7a2d489d8f70a669f3fc10fe2f9239d8c67088502cd55a0383141  ProjectThreshold-0.4.0-playtest5-macos.zip
-21858dbc70146132a5637bacf098025d6279399f195093e970d90e93784bd2ca  ProjectThreshold-0.4.0-playtest5-windows-x64.zip</code></pre>
+  <pre><code>d42ad062765b04e2ca6531c0223db89195357c7a9207af1c91073879cb1ee5ef  ProjectThreshold-0.4.3-playtest5-macos.zip
+8f99d683023206ed6de36fc9c49f93c45b2b185fb97cd2596aa52b2227988924  ProjectThreshold-0.4.3-playtest5-windows-x64.zip</code></pre>
 
   <footer>Sound effects include Freedoom (BSD-3-Clause) and CC0 recordings; full credits and licences ship inside the game. &copy; 2026 North South Labs LLC</footer>
 </main>
