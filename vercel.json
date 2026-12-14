@@ -17,7 +17,7 @@
     },
     {
       "source": "/yellow-shift/mac",
-      "destination": "/yellow-shift-files/YellowShift-0.3.0-mac.zip",
+      "destination": "/yellow-shift-files/YellowShift-0.4.0-mac.zip",
       "permanent": false
     }
   ],
