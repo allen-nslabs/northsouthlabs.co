@@ -24,7 +24,7 @@ b{color:var(--gold);font-style:italic;letter-spacing:-.07em}
 .cta{background:var(--gold);color:var(--ink);font-weight:650;padding:13px 22px;border-radius:4px;text-decoration:none;display:inline-flex;align-items:center;gap:24px}
 .cta:hover{background:#ffe38d}a{color:var(--paper);text-underline-offset:3px}a:focus-visible,summary:focus-visible{outline:2px solid #96d4ff;outline-offset:5px}
 img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--line);border-radius:5px;margin:24px 0 12px}
-.meta{font-size:13px;margin-top:8px}section{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin:30px 0}
+.meta{font-size:13px;margin-top:8px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:28px;margin:30px 0}
 strong{color:var(--paper)}article p{font-size:15px}
 details{border-block:1px solid var(--line);padding:18px 0}summary{cursor:pointer}pre{background:#121e2d;margin:12px 0 0;padding:14px;font:13px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
 footer{border:none;padding:28px 0 0}kbd{font:500 13px ui-monospace,Menlo,monospace;border:1px solid #496078;border-radius:4px;padding:2px 5px;color:var(--paper)}
@@ -45,13 +45,13 @@ h2{margin-bottom:8px}.web{margin-top:40px;border-top:1px solid var(--line);paddi
 <body>
 <main>
 
-<header><a href="/">North South Labs</a><span>Midtown &nbsp; / &nbsp; Unreal Preview 2</span></header>
+<header><a href="/">North South Labs</a><span>Midtown &nbsp; / &nbsp; Unreal Preview 3</span></header>
 <div class="row"><h1><b aria-hidden="true">///</b> Yellow Shift</h1>
-<a class="cta" href="/yellow-shift/mac">Download Preview 2 for Mac <span aria-hidden="true">↓</span></a></div>
-<p>Drive south on Seventh Avenue in the new cockpit view. Pick up your first passenger at Theater Row, find a gap in traffic and make the drop at Seventh Deli before your shift ends.</p>
-<p class="meta"><strong>Apple silicon · macOS 14 or later · 779.2 MB ZIP</strong> &nbsp;·&nbsp; Unreal runtime included · <a href="#browser">Earlier browser game</a></p>
+<a class="cta" href="/yellow-shift/mac">Download Preview 3 for Mac <span aria-hidden="true">↓</span></a></div>
+<p>Pick up your first fare at Theater Row. Find a gap between black cars, taxi vans and city buses on Seventh Avenue, then make the drop at Seventh Deli.</p>
+<p class="meta"><strong>Apple silicon · macOS 14 or later · 784.0 MB ZIP</strong> &nbsp;·&nbsp; Unreal runtime included · <a href="#browser">Earlier browser game</a></p>
 <figure class="hero">
-<a id="frame" href="/yellow-shift-files/midtown-night-070.jpg"><img id="street" src="/yellow-shift-files/midtown-night-070.jpg" width="1920" height="1080" alt="Yellow cab on Seventh Avenue at night with neon reflections on wet asphalt"></a>
+<a id="frame" href="/yellow-shift-files/midtown-night-080.jpg"><img id="street" src="/yellow-shift-files/midtown-night-080.jpg" width="1920" height="1080" alt="Yellow cab approaching a crossing behind two delivery vans on wet Seventh Avenue"></a>
 <figcaption><span>In-game capture · Select the image for full resolution</span>
 <div class="switch" role="group" aria-label="Compare street views">
 <button type="button" data-view="day" aria-pressed="false">Day</button>
@@ -60,14 +60,15 @@ h2{margin-bottom:8px}.web{margin-top:40px;border-top:1px solid var(--line);paddi
 </figure>
 <section>
 <article><h2>First fare</h2><p>Drive with <kbd>WASD</kbd> or the arrow keys. Brake with <kbd>Space</kbd> inside the pickup ring. Follow the route to the destination. Press <kbd>P</kbd> to pause, then <kbd>Q</kbd> to quit.</p></article>
+<article><h2>Inspect the fleet</h2><p>Before your first pickup, press <kbd>G</kbd> then <kbd>L</kbd>. Use <kbd>[</kbd> and <kbd>]</kbd> for 30 traffic models, <kbd>Tab</kbd> for two trims each and <kbd>A</kbd> or <kbd>D</kbd> to orbit. Press <kbd>L</kbd> to see the six playable cabs or <kbd>G</kbd> to return to the street.</p></article>
 <article><h2>Test the streets</h2><p>Press <kbd>G</kbd> then <kbd>T</kbd> for a temporary drive. Try <kbd>B</kbd> for weather, <kbd>[</kbd> and <kbd>]</kbd> for the hour and <kbd>C</kbd> once for the hood or twice from chase view for the driver’s seat. At 4K, press <kbd>V</kbd> until Performance appears.</p></article>
 </section>
 <details open><summary>Verify and open the Unreal build</summary>
-<p>Download <strong>YellowShift-0.7.0-Mac-arm64.zip</strong>. With the ZIP in Downloads, run this in Terminal to verify the <a href="https://github.com/allen-nslabs/yellow-shift-releases/releases/download/unreal-preview-2/SHA256SUMS.txt">SHA-256 checksum</a>.</p>
+<p>Download <strong>YellowShift-0.8.0-Mac-arm64.zip</strong>. With the ZIP in Downloads, run this in Terminal to verify the <a href="https://github.com/allen-nslabs/yellow-shift-releases/releases/download/unreal-preview-3/SHA256SUMS.txt">SHA-256 checksum</a>.</p>
 <pre>cd ~/Downloads &amp;&amp;
-echo '29c88c743c99c03c324d089bccbecae6b6553a3954ee73bdc654b020a2902e55  YellowShift-0.7.0-Mac-arm64.zip' | shasum -a 256 -c -</pre>
+echo '6c0c08e7db60e2e4a5f4210392b302eb6c949853e5330595b777aa8dc6187f11  YellowShift-0.8.0-Mac-arm64.zip' | shasum -a 256 -c -</pre>
 <p>After you see <strong>OK</strong>, double-click the ZIP in Finder and open <strong>YellowShift.app</strong>. This preview is ad-hoc signed and has no Apple notarization. If macOS blocks it, see <a href="https://support.apple.com/en-us/102445">Apple’s app security guidance</a>.</p>
-<p class="meta">Your Unreal career stays on this Mac. Browser saves are separate. <a href="https://github.com/allen-nslabs/yellow-shift-releases/releases/tag/unreal-preview-1">Compare with Preview 1</a>.</p>
+<p class="meta">Your Unreal career stays on this Mac. Browser saves are separate. <a href="https://github.com/allen-nslabs/yellow-shift-releases/releases/tag/unreal-preview-2">Compare with Preview 2</a>.</p>
 </details>
 <details><summary>Capture credits</summary>
 <p class="meta">Adapted from <a href="https://huggingface.co/datasets/digitalrealitylab/HSRD-100">HSRD-100 by Digital Reality Lab</a> (2025), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Characters were reposed, rigged, shaded and animated. Motion from the <a href="https://mocap.cs.cmu.edu/">CMU Graphics Lab</a>. Facade references by <a href="https://www.mapillary.com/app/?pKey=807701974486979">asturksever</a>, CartographDots, andreymaznyak, smartmaper and Satsuka_Osaka on Mapillary, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Original geometry and signs. Street data adapted from NYC Department of City Planning LION.</p></details>
@@ -94,10 +95,10 @@ open -a "Google Chrome" "YellowShift-0.5.1-mac/Yellow Shift.html"</pre>
 </main>
 <script>
 const buttons=document.querySelectorAll('[data-view]')
-const alt={night:'Yellow cab on Seventh Avenue at night with neon reflections on wet asphalt',day:'Yellow taxi passing storefronts on Seventh Avenue in daylight',rain:'Driving in the rain at night from the taxi’s front seat'}
+const alt={night:'Yellow cab approaching a crossing behind two delivery vans on wet Seventh Avenue',day:'A yellow taxi van with a driver passing Midtown storefronts',rain:'Traffic through the windshield of the yellow cab in the rain at night'}
 buttons.forEach(button=>button.addEventListener('click',()=>{
  const view=button.dataset.view
- const url='/yellow-shift-files/midtown-'+view+'-070.jpg'
+ const url='/yellow-shift-files/midtown-'+view+'-080.jpg'
  document.getElementById('frame').href=url
  const image=document.getElementById('street')
  image.alt=alt[view]

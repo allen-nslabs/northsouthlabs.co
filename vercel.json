@@ -12,12 +12,12 @@
     },
     {
       "source": "/yellow-shift/mac",
-      "destination": "https://github.com/allen-nslabs/yellow-shift-releases/releases/download/unreal-preview-2/YellowShift-0.7.0-Mac-arm64.zip",
+      "destination": "https://github.com/allen-nslabs/yellow-shift-releases/releases/download/unreal-preview-3/YellowShift-0.8.0-Mac-arm64.zip",
       "permanent": false
     },
     {
       "source": "/yellow-shift/unreal",
-      "destination": "https://github.com/allen-nslabs/yellow-shift-releases/releases/download/unreal-preview-2/YellowShift-0.7.0-Mac-arm64.zip",
+      "destination": "https://github.com/allen-nslabs/yellow-shift-releases/releases/download/unreal-preview-3/YellowShift-0.8.0-Mac-arm64.zip",
       "permanent": false
     },
     {
