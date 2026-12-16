@@ -40,23 +40,24 @@
 <main>
   <p class="eyebrow">NORTH SOUTH LABS</p>
   <h1>Project Threshold</h1>
-  <p>Explore four levels of a failing research facility with an AI partner or a friend. The first Unreal preview brings new lighting, animated hands and directional audio to the Playtest 7 campaign.</p>
+  <p>Explore four levels of a failing research facility with an AI partner or a friend. Unreal Preview 2 adds new scares between repair steps, more expressive movement and a partner who remembers rescues.</p>
 
-  <h2>Unreal Preview 1 for Mac</h2>
-  <p class="meta">Apple silicon · macOS 14 or later · 578 MB ZIP</p>
+  <h2>Unreal Preview 2 for Mac</h2>
+  <p class="meta">Apple silicon · macOS 14 or later · 559 MB ZIP</p>
   <div class="downloads">
-    <a class="cta" href="/threshold/mac">Download Preview 1 for Mac <span aria-hidden="true">↓</span></a>
+    <a class="cta" href="/threshold/mac">Download Preview 2 for Mac <span aria-hidden="true">↓</span></a>
     <a class="cta secondary" href="#playtest7">Windows and Intel Mac <span aria-hidden="true">↓</span></a>
   </div>
   <p>Extract the ZIP and open <strong>Threshold.app</strong> inside the <strong>Threshold Mac</strong> folder. The runtime is included. To verify the download first, leave the ZIP in Downloads and run these commands in Terminal.</p>
   <pre><code>cd ~/Downloads &amp;&amp;
-echo '96c04f4cb70c32e1a58c91542f114a1048fd1fd6cfbbb80e95c24b281543e037  ProjectThreshold-Unreal-Preview-1-macos-arm64.zip' | shasum -a 256 -c - &amp;&amp;
-ditto -x -k ProjectThreshold-Unreal-Preview-1-macos-arm64.zip Threshold-Unreal-Preview-1 &amp;&amp;
-open "Threshold-Unreal-Preview-1/Threshold Mac/Threshold.app"</code></pre>
+echo '58940901b9f72e301ce7a73bd2d217b9156f65df0db5e6418822f50069b71464  ProjectThreshold-Unreal-Preview-2-macos-arm64.zip' | shasum -a 256 -c - &amp;&amp;
+ditto -x -k ProjectThreshold-Unreal-Preview-2-macos-arm64.zip Threshold-Unreal-Preview-2 &amp;&amp;
+open "Threshold-Unreal-Preview-2/Threshold Mac/Threshold.app"</code></pre>
   <p>This playtest is ad-hoc signed and has no Apple notarization. If macOS blocks it, review <a href="https://support.apple.com/en-us/102445">Apple’s guidance on opening apps</a>.</p>
 
   <p>Select <strong>Containment</strong> to start the campaign or <strong>Breach</strong> for the transit station. Press <strong>O</strong> for settings, <strong>J</strong> for the field log and <strong>H</strong> for controls.</p>
-  <p>The preview saves separately from Playtest 7. For co-op, use the same build as your partner. Keep <strong>Join Threshold.command</strong> beside the app and open it with your own private room invite.</p>
+  <p>Preview 2 saves separately from Preview 1 and Playtest 7. For co-op, both players need Preview 2. At the title screen, press <strong>H</strong> to host or <strong>J</strong> to open a private invite. The host keeps co-op checkpoints separately from solo progress.</p>
+  <p>On a second Mac, use <strong>Join Threshold.command</strong> with an existing trusted SSH connection to the host. Keep the invite private. A disconnected guest can press <strong>F5</strong> to rejoin while the host keeps the room open.</p>
 
   <h2 id="playtest7">Playtest 7 for Windows and Mac</h2>
   <p class="meta">Version 0.6.0 · Windows x64 196 MB · Intel and Apple silicon Mac 218 MB</p>
@@ -87,7 +88,7 @@ Expand-Archive -LiteralPath $zip -DestinationPath "$HOME\Downloads\Threshold-0.6
   </ul>
 
   <h2>Checksums (SHA-256)</h2>
-  <pre><code>96c04f4cb70c32e1a58c91542f114a1048fd1fd6cfbbb80e95c24b281543e037  ProjectThreshold-Unreal-Preview-1-macos-arm64.zip
+  <pre><code>58940901b9f72e301ce7a73bd2d217b9156f65df0db5e6418822f50069b71464  ProjectThreshold-Unreal-Preview-2-macos-arm64.zip
 fa95fb7bbfa8ecd5d3d549aafdba97f6345fc66b02f6c11a04a0b5d813b025ae  ProjectThreshold-0.6.0-playtest7-macos.zip
 2f4698818b7f9cbdcf0c03b3b021b47ee98328e85463a79c4b214fadc3230149  ProjectThreshold-0.6.0-playtest7-windows-x64.zip</code></pre>
 
