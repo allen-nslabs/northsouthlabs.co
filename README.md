@@ -46,18 +46,21 @@ and discoverable on [GitHub Releases](https://github.com/allen-nslabs/project-th
 The public repository contains only a README. Keep the game source and its history private.
 
 To publish a playtest, run `python3 tools/ledger_check.py --public` in the game project.
-Stage only the approved Mac and Windows ZIPs in a separate directory. Give each ZIP
+Stage only the approved ZIPs in a separate directory. Give each ZIP
 a unique versioned filename. From that directory, set the new tag and filenames, then run
 
     shasum -a 256 "$mac" "$windows" > SHA256SUMS.txt
     shasum -a 256 -c SHA256SUMS.txt
     gh release create "$tag" -R allen-nslabs/project-threshold-releases --draft "$mac" "$windows" SHA256SUMS.txt
 
-Review the draft and publish it. Verify both assets download anonymously and match
-the hashes. Pin the temporary `/threshold/mac` and `/threshold/windows` redirects in
-`vercel.json` to the new release asset URLs. Update the version, filenames, sizes,
+For a Mac-only preview, omit `"$windows"` from both commands and add `--prerelease`
+to the release command. Keep `/threshold/windows` and `/threshold/mac-playtest7`
+on Playtest 7 for Windows and Intel Macs. Use `/threshold/mac` for the Apple silicon preview.
+
+Review the draft and publish it. Verify each asset downloads anonymously and matches
+its hash. Pin the relevant temporary redirects in `vercel.json` to the release asset URLs. Update the version, filenames, sizes,
 installation command and hashes in `public/threshold.html` in the same commit.
-After deployment, verify both site links against `SHA256SUMS.txt`.
+After deployment, verify each site download against its release’s `SHA256SUMS.txt`.
 
 ## Yellow Shift playtest
 
