@@ -6,6 +6,11 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/yellow-shift/unreal",
+      "destination": "https://github.com/allen-nslabs/yellow-shift/releases/download/v0.6.0/YellowShift-0.6.0-Mac-arm64.zip",
+      "permanent": false
+    },
+    {
       "source": "/threshold/mac",
       "destination": "https://github.com/allen-nslabs/project-threshold-releases/releases/download/unreal-preview-1/ProjectThreshold-Unreal-Preview-1-macos-arm64.zip",
       "permanent": false
