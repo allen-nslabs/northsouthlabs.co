@@ -39,6 +39,12 @@ restore the alias — pushing depends on it.
 (`X-Content-Type-Options` and `Referrer-Policy`). The rewrite that once served the Archive under
 `/ai/archive` was removed in commit `180b0e3`, so this site no longer shares an origin with it.
 
+## Airport Day playtest
+
+The unlisted page at `/airport-day` offers the Apple silicon preview through `/airport-day/mac`. The public [release repository](https://github.com/allen-nslabs/airport-day-releases/releases) contains a README and published packages only. Keep project history, source, saves and authoring files private.
+
+For a new preview, test the extracted app, verify its signature, review notices and confirm the scope of publication. Use a new tag and versioned ZIP with a matching `SHA256SUMS.txt`. Refresh the page, screenshots, checksum and temporary redirect together. Check the signed-out download after deployment.
+
 ## Project Threshold downloads
 
 `public/threshold.html` serves the unlisted playtest page at `/threshold`. Builds are public
