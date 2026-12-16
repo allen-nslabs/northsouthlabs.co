@@ -36,22 +36,20 @@ figcaption{display:flex;gap:12px;align-items:center;justify-content:space-betwee
 figcaption span,.switch button{font:500 13px/1.5 system-ui,sans-serif;color:var(--dim)}
 .switch{display:flex;gap:6px}.switch button{border:1px solid var(--line);padding:6px 14px;background:none;border-radius:20px;cursor:pointer}
 .switch button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}button:focus-visible{outline:2px solid white}
-.notice{background:#111e30;border-left:3px solid var(--gold);padding:15px 20px;margin:18px 0;font-size:15px}
 h2{margin-bottom:8px}.web{margin-top:40px;border-top:1px solid var(--line);padding-top:22px}
 .web h2{margin-top:8px;font-size:29px}.web .cta{background:transparent;color:var(--paper);border:1px solid var(--line);font-size:15px}
 .web .cta:hover{border-color:var(--gold)}.web .row{margin:0 auto 12px}pre{overflow-wrap:anywhere}
-@media(max-width:650px){.hero img{aspect-ratio:16/9}.row{margin-top:22px}.cta{justify-content:center}.notice{padding:12px 15px}}
+@media(max-width:650px){.hero img{aspect-ratio:16/9}.row{margin-top:22px}.cta{justify-content:center}}
 </style>
 </head>
 <body>
 <main>
 
-<header><a href="/">North South Labs</a><span>Midtown &nbsp; / &nbsp; Unreal 0.6.0</span></header>
+<header><a href="/">North South Labs</a><span>Midtown &nbsp; / &nbsp; Unreal Preview 1</span></header>
 <div class="row"><h1><b aria-hidden="true">///</b> Yellow Shift</h1>
-<a class="cta" href="/yellow-shift/unreal">Download for Mac <span aria-hidden="true">↓</span></a></div>
+<a class="cta" href="/yellow-shift/mac">Download Preview 1 for Mac <span aria-hidden="true">↓</span></a></div>
 <p>Start downtown on Seventh Avenue. Pick up your first passenger at Theater Row, find a gap in traffic and make the drop at Seventh Deli before your shift ends.</p>
-<p class="meta"><strong>Apple silicon · macOS 14 or later · 775.3 MB ZIP</strong> &nbsp;·&nbsp; Unreal runtime included</p>
-<div class="notice"><strong>Private playtest.</strong> <a href="https://github.com/login">Sign in to GitHub</a> with the account that has access to <a href="https://github.com/allen-nslabs/yellow-shift/releases/tag/v0.6.0">the release</a> before downloading. A 404 usually means you need to sign in or switch accounts. The <a href="#browser">earlier browser game</a> is available to everyone.</div>
+<p class="meta"><strong>Apple silicon · macOS 14 or later · 775.3 MB ZIP</strong> &nbsp;·&nbsp; Unreal runtime included · <a href="#browser">Earlier browser game</a></p>
 <figure class="hero">
 <a id="frame" href="/yellow-shift-files/midtown-night-060.jpg"><img id="street" src="/yellow-shift-files/midtown-night-060.jpg" width="1920" height="1080" alt="Yellow cab on Seventh Avenue at night with neon reflections on wet asphalt"></a>
 <figcaption><span>In-game capture · Select the image for full resolution</span>
@@ -65,17 +63,17 @@ h2{margin-bottom:8px}.web{margin-top:40px;border-top:1px solid var(--line);paddi
 <article><h2>Test the streets</h2><p>Press <kbd>G</kbd> then <kbd>T</kbd> for a temporary drive. Try <kbd>B</kbd> for weather, <kbd>[</kbd> and <kbd>]</kbd> for the hour and <kbd>C</kbd> for the hood camera. At 4K, press <kbd>V</kbd> until Performance appears.</p></article>
 </section>
 <details open><summary>Verify and open the Unreal build</summary>
-<p>Download <strong>YellowShift-0.6.0-Mac-arm64.zip</strong>. To verify it before opening, run this in Terminal with the ZIP in Downloads.</p>
+<p>Download <strong>YellowShift-0.6.0-Mac-arm64.zip</strong>. With the ZIP in Downloads, run this in Terminal to verify the <a href="https://github.com/allen-nslabs/yellow-shift-releases/releases/download/unreal-preview-1/SHA256SUMS.txt">SHA-256 checksum</a>.</p>
 <pre>cd ~/Downloads &amp;&amp;
-echo '028c819b63cc728581b5968d4747c1d04e4196ac4cf5f60f56757cc66f12ed11  YellowShift-0.6.0-Mac-arm64.zip' | shasum -a 256 -c -</pre>
-<p>After you see <strong>OK</strong>, double-click the ZIP in Finder and open <strong>YellowShift.app</strong>. This local build is ad-hoc signed and has no Apple notarization. If macOS blocks it, see <a href="https://support.apple.com/en-us/102445">Apple’s app security guidance</a>.</p>
+echo '2aa0475cb81b1b3323f601981bdf4dcf417a60751757b9a103914081eb2ab940  YellowShift-0.6.0-Mac-arm64.zip' | shasum -a 256 -c -</pre>
+<p>After you see <strong>OK</strong>, double-click the ZIP in Finder and open <strong>YellowShift.app</strong>. This preview is ad-hoc signed and has no Apple notarization. If macOS blocks it, see <a href="https://support.apple.com/en-us/102445">Apple’s app security guidance</a>.</p>
 <p class="meta">Your Unreal career stays on this Mac. Browser saves are separate.</p>
 </details>
 <details><summary>Capture credits</summary>
 <p class="meta">Adapted from <a href="https://huggingface.co/datasets/digitalrealitylab/HSRD-100">HSRD-100 by Digital Reality Lab</a> (2025), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Characters were reposed, rigged, shaded and animated. Motion from the <a href="https://mocap.cs.cmu.edu/">CMU Graphics Lab</a>. Facade references by <a href="https://www.mapillary.com/app/?pKey=807701974486979">asturksever</a>, CartographDots, andreymaznyak, smartmaper and Satsuka_Osaka on Mapillary, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Original geometry and signs. Street data adapted from NYC Department of City Planning LION.</p></details>
 <div class="web" id="browser">
 <div class="row"><div><small>Earlier browser game · 0.5.1</small><h2>Midnight Run</h2></div>
-<a class="cta" href="/yellow-shift/mac">Download browser ZIP <span aria-hidden="true">↓</span></a></div>
+<a class="cta" href="/yellow-shift/browser">Download browser ZIP <span aria-hidden="true">↓</span></a></div>
 <p>Start with $10 and a worn yellow cab in Times Square. Save up for a Hybrid or spend your first fares on better brakes and impact protection.</p>
 <img src="yellow-shift-files/garage.png" alt="The Crown 7K42 yellow cab on a rotating platform alongside five cars available in the garage">
 <p class="meta">20.6 MB ZIP &nbsp;·&nbsp; Extract in Finder and open <strong>Yellow Shift.html</strong> in Chrome with WebGL 2. No installation required.</p>

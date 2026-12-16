@@ -64,9 +64,11 @@ After deployment, verify each site download against its release’s `SHA256SUMS.
 
 ## Yellow Shift playtest
 
-The unlisted page at `/yellow-shift` links to the private Apple silicon release in `allen-nslabs/yellow-shift` through `/yellow-shift/unreal`. Sign in to an authorized GitHub account in the same browser before testing. Keep the app, source and project assets private. Only the page, three credited captures, checksum and redirect are public. Update the release URL, file name, size and SHA-256 together after validating a freshly downloaded package.
+The unlisted page at `/yellow-shift` offers a public Apple silicon ZIP without authentication. Both `/yellow-shift/mac` and the previous `/yellow-shift/unreal` link point to the same pinned asset in [yellow-shift-releases](https://github.com/allen-nslabs/yellow-shift-releases/releases). The public repository contains only a README. Keep source, history and uncooked assets in the private development repository.
 
-The previous offline browser test remains available at `/yellow-shift#browser`. Midnight Run combines a six-car garage, street hails, rideshare dispatch, portable career saves, vehicle repairs, seven Seventh Avenue encounters and three timed trials in one HTML file using WebGL 2 in Chrome. The stable `/yellow-shift/mac` redirect and the download button target the same versioned ZIP under `public/yellow-shift-files`. The ZIP is small enough to serve directly. No separate release repository is required. The page, media and ZIP are public to anyone with the link once deployed. The robots header only discourages indexing.
+For each Mac preview, stage the signed app ZIP and a single-entry `SHA256SUMS.txt` in an isolated folder. Publish those two assets as a GitHub prerelease after testing the extracted bundle. Match the filename, size and SHA-256 on the page and update both native redirects. Verify a signed-out download and compare its checksum after deployment.
+
+The earlier Midnight Run WebGL game remains available at `/yellow-shift#browser`. Its `/yellow-shift/browser` redirect targets the versioned public offline ZIP in `public/yellow-shift-files`.
 
 Build the allowlisted ZIP with `mac_release.py` in the Yellow Shift nightdrive project. For each new version, add the ZIP and its SHA-256 file, retain the previous version for rollback, update the filename, hash and size in `public/yellow-shift.html` and update the redirect together. Exclude development archives, raw data and working files. Run `npm run build`, verify the actual download and test the extracted Yellow Shift.html offline. Confirm public distribution before pushing these files to main.
 
