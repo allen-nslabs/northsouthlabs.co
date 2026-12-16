@@ -22,7 +22,7 @@
     },
     {
       "source": "/threshold/mac",
-      "destination": "https://github.com/allen-nslabs/project-threshold-releases/releases/download/unreal-preview-2/ProjectThreshold-Unreal-Preview-2-macos-arm64.zip",
+      "destination": "https://github.com/allen-nslabs/project-threshold-releases/releases/download/unreal-preview-3/ProjectThreshold-Unreal-Preview-3-macos-arm64.zip",
       "permanent": false
     },
     {
