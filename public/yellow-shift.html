@@ -45,29 +45,29 @@ h2{margin-bottom:8px}.web{margin-top:40px;border-top:1px solid var(--line);paddi
 <body>
 <main>
 
-<header><a href="/">North South Labs</a><span>Midtown &nbsp; / &nbsp; Unreal Preview 1</span></header>
+<header><a href="/">North South Labs</a><span>Midtown &nbsp; / &nbsp; Unreal Preview 2</span></header>
 <div class="row"><h1><b aria-hidden="true">///</b> Yellow Shift</h1>
-<a class="cta" href="/yellow-shift/mac">Download Preview 1 for Mac <span aria-hidden="true">↓</span></a></div>
-<p>Start downtown on Seventh Avenue. Pick up your first passenger at Theater Row, find a gap in traffic and make the drop at Seventh Deli before your shift ends.</p>
-<p class="meta"><strong>Apple silicon · macOS 14 or later · 775.3 MB ZIP</strong> &nbsp;·&nbsp; Unreal runtime included · <a href="#browser">Earlier browser game</a></p>
+<a class="cta" href="/yellow-shift/mac">Download Preview 2 for Mac <span aria-hidden="true">↓</span></a></div>
+<p>Drive south on Seventh Avenue in the new cockpit view. Pick up your first passenger at Theater Row, find a gap in traffic and make the drop at Seventh Deli before your shift ends.</p>
+<p class="meta"><strong>Apple silicon · macOS 14 or later · 779.2 MB ZIP</strong> &nbsp;·&nbsp; Unreal runtime included · <a href="#browser">Earlier browser game</a></p>
 <figure class="hero">
-<a id="frame" href="/yellow-shift-files/midtown-night-060.jpg"><img id="street" src="/yellow-shift-files/midtown-night-060.jpg" width="1920" height="1080" alt="Yellow cab on Seventh Avenue at night with neon reflections on wet asphalt"></a>
+<a id="frame" href="/yellow-shift-files/midtown-night-070.jpg"><img id="street" src="/yellow-shift-files/midtown-night-070.jpg" width="1920" height="1080" alt="Yellow cab on Seventh Avenue at night with neon reflections on wet asphalt"></a>
 <figcaption><span>In-game capture · Select the image for full resolution</span>
 <div class="switch" role="group" aria-label="Compare street views">
-<button type="button" data-view="day" aria-pressed="false">Noon</button>
+<button type="button" data-view="day" aria-pressed="false">Day</button>
 <button type="button" data-view="night" aria-pressed="true">Night</button>
 <button type="button" data-view="rain" aria-pressed="false">Rain</button></div></figcaption>
 </figure>
 <section>
 <article><h2>First fare</h2><p>Drive with <kbd>WASD</kbd> or the arrow keys. Brake with <kbd>Space</kbd> inside the pickup ring. Follow the route to the destination. Press <kbd>P</kbd> to pause, then <kbd>Q</kbd> to quit.</p></article>
-<article><h2>Test the streets</h2><p>Press <kbd>G</kbd> then <kbd>T</kbd> for a temporary drive. Try <kbd>B</kbd> for weather, <kbd>[</kbd> and <kbd>]</kbd> for the hour and <kbd>C</kbd> for the hood camera. At 4K, press <kbd>V</kbd> until Performance appears.</p></article>
+<article><h2>Test the streets</h2><p>Press <kbd>G</kbd> then <kbd>T</kbd> for a temporary drive. Try <kbd>B</kbd> for weather, <kbd>[</kbd> and <kbd>]</kbd> for the hour and <kbd>C</kbd> once for the hood or twice from chase view for the driver’s seat. At 4K, press <kbd>V</kbd> until Performance appears.</p></article>
 </section>
 <details open><summary>Verify and open the Unreal build</summary>
-<p>Download <strong>YellowShift-0.6.0-Mac-arm64.zip</strong>. With the ZIP in Downloads, run this in Terminal to verify the <a href="https://github.com/allen-nslabs/yellow-shift-releases/releases/download/unreal-preview-1/SHA256SUMS.txt">SHA-256 checksum</a>.</p>
+<p>Download <strong>YellowShift-0.7.0-Mac-arm64.zip</strong>. With the ZIP in Downloads, run this in Terminal to verify the <a href="https://github.com/allen-nslabs/yellow-shift-releases/releases/download/unreal-preview-2/SHA256SUMS.txt">SHA-256 checksum</a>.</p>
 <pre>cd ~/Downloads &amp;&amp;
-echo '2aa0475cb81b1b3323f601981bdf4dcf417a60751757b9a103914081eb2ab940  YellowShift-0.6.0-Mac-arm64.zip' | shasum -a 256 -c -</pre>
+echo '29c88c743c99c03c324d089bccbecae6b6553a3954ee73bdc654b020a2902e55  YellowShift-0.7.0-Mac-arm64.zip' | shasum -a 256 -c -</pre>
 <p>After you see <strong>OK</strong>, double-click the ZIP in Finder and open <strong>YellowShift.app</strong>. This preview is ad-hoc signed and has no Apple notarization. If macOS blocks it, see <a href="https://support.apple.com/en-us/102445">Apple’s app security guidance</a>.</p>
-<p class="meta">Your Unreal career stays on this Mac. Browser saves are separate.</p>
+<p class="meta">Your Unreal career stays on this Mac. Browser saves are separate. <a href="https://github.com/allen-nslabs/yellow-shift-releases/releases/tag/unreal-preview-1">Compare with Preview 1</a>.</p>
 </details>
 <details><summary>Capture credits</summary>
 <p class="meta">Adapted from <a href="https://huggingface.co/datasets/digitalrealitylab/HSRD-100">HSRD-100 by Digital Reality Lab</a> (2025), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Characters were reposed, rigged, shaded and animated. Motion from the <a href="https://mocap.cs.cmu.edu/">CMU Graphics Lab</a>. Facade references by <a href="https://www.mapillary.com/app/?pKey=807701974486979">asturksever</a>, CartographDots, andreymaznyak, smartmaper and Satsuka_Osaka on Mapillary, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Original geometry and signs. Street data adapted from NYC Department of City Planning LION.</p></details>
@@ -94,10 +94,10 @@ open -a "Google Chrome" "YellowShift-0.5.1-mac/Yellow Shift.html"</pre>
 </main>
 <script>
 const buttons=document.querySelectorAll('[data-view]')
-const alt={night:'Yellow cab on Seventh Avenue at night with neon reflections on wet asphalt',day:'Midtown cab behind a bike courier at midday',rain:'Rain across the windshield above a wet avenue at dusk'}
+const alt={night:'Yellow cab on Seventh Avenue at night with neon reflections on wet asphalt',day:'Yellow taxi passing storefronts on Seventh Avenue in daylight',rain:'Driving in the rain at night from the taxi’s front seat'}
 buttons.forEach(button=>button.addEventListener('click',()=>{
  const view=button.dataset.view
- const url='/yellow-shift-files/midtown-'+view+'-060.jpg'
+ const url='/yellow-shift-files/midtown-'+view+'-070.jpg'
  document.getElementById('frame').href=url
  const image=document.getElementById('street')
  image.alt=alt[view]
