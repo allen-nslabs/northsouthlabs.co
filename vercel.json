@@ -26,6 +26,11 @@
       "permanent": false
     },
     {
+      "source": "/threshold/coop",
+      "destination": "https://github.com/allen-nslabs/project-threshold-releases/releases/download/unreal-preview-7/Threshold-Preview-7-Coop-Mac-arm64.zip",
+      "permanent": false
+    },
+    {
       "source": "/threshold/mac-playtest7",
       "destination": "https://github.com/allen-nslabs/project-threshold-releases/releases/download/v0.6.0-playtest7/ProjectThreshold-0.6.0-playtest7-macos.zip",
       "permanent": false
