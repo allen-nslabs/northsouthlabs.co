@@ -45,44 +45,45 @@
 <main>
   <p class="eyebrow">NORTH SOUTH LABS</p>
   <h1>Project Threshold</h1>
-  <p>Explore four sectors of a failing research facility with an AI partner or a friend. Hunt for three hidden weapons in the campaign or fight through three waves and reach extraction together in Survival.</p>
+  <p>The night shift reported monsters in the freight lift. Now no one answers. Investigate with a friend or a robotic partner, from the surface training yard to Threshold, 1,130 metres underground.</p>
 
-  <h2>Unreal Preview 7 for Mac</h2>
-  <p class="meta">Apple silicon · macOS 14 or later · 736 MB ZIP</p>
+  <h2>Unreal Preview 9 for Mac</h2>
+  <p class="meta">Apple silicon · macOS 14 or later · 742 MB ZIP</p>
   <div class="downloads">
-    <a class="cta" href="/threshold/mac">Download Preview 7 for Mac <span aria-hidden="true">↓</span></a>
-    <a class="cta secondary" href="/threshold/coop">Download Mac Co-op Helper <span aria-hidden="true">↓</span></a>
+    <a class="cta" href="/threshold/mac">Download Preview 9 for Mac <span aria-hidden="true">↓</span></a>
+    <a class="cta secondary" href="/threshold/coop">Download Preview 9 Co-op Helper <span aria-hidden="true">↓</span></a>
   </div>
   <p class="jump"><a href="#coop">Set up two Macs</a> &nbsp; · &nbsp; <a href="#playtest7">Windows and Intel Mac downloads</a></p>
-  <p>Extract the game ZIP. For solo play, open <strong>Threshold.app</strong> in the <strong>Threshold Mac</strong> folder. For two-player co-op, download the helper on both Macs. Already have Unreal Preview 7? You only need the helper.</p>
+  <p>Extract the game ZIP. For solo play, open <strong>Threshold.app</strong> in the <strong>Threshold Mac</strong> folder. For co-op, install the Preview 9 game and matching helper on both Macs. Older helpers and invites won’t work.</p>
   <p>Both apps are ad hoc signed and lack Apple notarization. If macOS blocks either app, review <a href="https://support.apple.com/en-us/102445">Apple’s guidance on opening apps</a>.</p>
 
   <h2 id="coop">Co-op on two Macs</h2>
-  <p class="meta">Optional helper · 101 KB ZIP · Requires Unreal Preview 7 on both Macs</p>
+  <p class="meta">Optional helper · 101 KB ZIP · Requires Unreal Preview 9 on both Macs</p>
   <ol>
     <li><strong>Both players</strong> · Quit the game, extract the helper ZIP and open <strong>Threshold Co-op.app</strong>. Select your home network on each Mac, or your Tailscale address on each. Allow local network access if prompted. Keep the helper open.</li>
-    <li><strong>Host</strong> · Click <strong>Host game</strong>. If asked, select the extracted <strong>Threshold.app</strong>. Pick a sector and press <strong>H</strong> at the title screen. Click <strong>Show invite</strong> in the helper and privately AirDrop <strong>Threshold Invite.json</strong> to your guest.</li>
+    <li><strong>Host</strong> · Click <strong>Host game</strong>. If asked, select the extracted <strong>Threshold.app</strong>. Choose <strong>Last Light</strong> or another unlocked chapter and press <strong>H</strong> at the title screen. Click <strong>Show invite</strong> in the helper and privately AirDrop <strong>Threshold Invite.json</strong> to your guest.</li>
     <li><strong>Guest</strong> · Click <strong>Join game</strong>. Select <strong>Threshold.app</strong> if prompted, then choose <strong>Threshold Invite.json</strong>. The game joins automatically.</li>
   </ol>
-  <p>The host keeps the co-op checkpoint. Press <strong>F5</strong> to reconnect as a guest while the room is open. Hold <strong>B</strong> for experimental voice chat. Create a fresh invite for each session and keep it private.</p>
+  <p>The host keeps the co-op checkpoint and chapter unlocks. Press <strong>F5</strong> to reconnect as a guest while the room is open. Hold <strong>B</strong> for experimental voice chat. Create a fresh invite for each session and keep it private.</p>
   <p>The helper works on the same home subnet or over Tailscale. It requires no SSH setup. The separate <strong>invite-2.json</strong> file is for the original connection method.</p>
   <details>
     <summary>Verify the helper ZIP in Terminal</summary>
     <pre><code>cd ~/Downloads &amp;&amp;
-echo '24720acf26c8ad9dd96e20c70a1fe762796bb801f62022bc12a44909b7843e08  Threshold-Preview-7-Coop-Mac-arm64.zip' | shasum -a 256 -c -</code></pre>
+echo '5190a34d0a4d07b556c7cced22ef6822e3b626bd9350eceb29e62004dead97bc  Threshold-Preview-9-Coop-Mac-arm64.zip' | shasum -a 256 -c -</code></pre>
   </details>
   <details>
     <summary>Verify and launch the game ZIP for solo play</summary>
     <pre><code>cd ~/Downloads &amp;&amp;
-echo '85c0960a94e88b9a86d31078ef312c442b6bb59200f85d3e7520d0718bd82cdf  ProjectThreshold-Unreal-Preview-7-macos-arm64.zip' | shasum -a 256 -c - &amp;&amp;
-ditto -x -k ProjectThreshold-Unreal-Preview-7-macos-arm64.zip Threshold-Unreal-Preview-7 &amp;&amp;
-open "Threshold-Unreal-Preview-7/Threshold Mac/Threshold.app"</code></pre>
+echo '3ce93690987f4610623252fae4e27473df98f59d6c464e6519ae7695a9499bf7  Threshold-Unreal-Preview-9-Mac-arm64.zip' | shasum -a 256 -c - &amp;&amp;
+ditto -x -k Threshold-Unreal-Preview-9-Mac-arm64.zip Threshold-Unreal-Preview-9 &amp;&amp;
+open "Threshold-Unreal-Preview-9/Threshold Mac/Threshold.app"</code></pre>
   </details>
 
-  <h2>Getting started in Unreal Preview 7</h2>
-  <p>Select <strong>Containment</strong> to start the campaign or <strong>Breach</strong> for the transit station. Press <strong>O</strong> for settings, <strong>J</strong> for the field log and <strong>H</strong> for controls.</p>
+  <h2>Getting started in Unreal Preview 9</h2>
+  <p>Choose <strong>Campaign → Last Light</strong>. Finish each chapter to unlock the next. Press <strong>Space</strong> to skip a solo arrival scene. In co-op, both players keep control. Press <strong>O</strong> for settings, <strong>J</strong> for the field log and <strong>H</strong> for controls.</p>
   <p>Press <strong>Tab</strong> in settings to remap controls. <strong>F8</strong> saves a local screenshot and diagnostic report. On an M4 Pro, try 1080p with 3D resolution at 85%. Busy fights in Threshold can still slow down.</p>
-  <p>Preview 6 saves carry over on the same Mac. Choose <strong>Fresh Run</strong> to try a new seed without replacing your main campaign checkpoint.</p>
+  <p>Preview 9 starts a new campaign with separate checkpoints and a new field log. Keep your older build to resume earlier saves.</p>
+  <p>If the game closes before the title screen, reopen it once. If it happens again, keep the macOS crash report.</p>
   <details>
     <summary>Use an existing SSH tunnel instead</summary>
     <p>Launch the game directly. Press <strong>H</strong> at the title to host. Share <strong>invite-2.json</strong> privately with the guest. On the second Mac, open <strong>Join Threshold.command</strong> with a trusted SSH connection. See the game’s Read me for voice setup.</p>
@@ -90,7 +91,7 @@ open "Threshold-Unreal-Preview-7/Threshold Mac/Threshold.app"</code></pre>
 
   <h2 id="playtest7">Godot Playtest 7 for Windows and Mac</h2>
   <p class="meta">Version 0.6.0 · Windows x64 196 MB · Intel and Apple silicon Mac 218 MB</p>
-  <p>This older build cannot join Unreal Preview 7 rooms.</p>
+  <p>This older build cannot join Unreal Preview 9 rooms.</p>
   <div class="downloads">
     <a class="cta secondary" href="/threshold/windows">Download for Windows <span aria-hidden="true">↓</span></a>
     <a class="cta secondary" href="/threshold/mac-playtest7">Download Playtest 7 for Mac <span aria-hidden="true">↓</span></a>
@@ -118,8 +119,8 @@ Expand-Archive -LiteralPath $zip -DestinationPath "$HOME\Downloads\Threshold-0.6
   </ul>
 
   <h2>Checksums (SHA-256)</h2>
-  <pre><code>85c0960a94e88b9a86d31078ef312c442b6bb59200f85d3e7520d0718bd82cdf  ProjectThreshold-Unreal-Preview-7-macos-arm64.zip
-24720acf26c8ad9dd96e20c70a1fe762796bb801f62022bc12a44909b7843e08  Threshold-Preview-7-Coop-Mac-arm64.zip
+  <pre><code>3ce93690987f4610623252fae4e27473df98f59d6c464e6519ae7695a9499bf7  Threshold-Unreal-Preview-9-Mac-arm64.zip
+5190a34d0a4d07b556c7cced22ef6822e3b626bd9350eceb29e62004dead97bc  Threshold-Preview-9-Coop-Mac-arm64.zip
 fa95fb7bbfa8ecd5d3d549aafdba97f6345fc66b02f6c11a04a0b5d813b025ae  ProjectThreshold-0.6.0-playtest7-macos.zip
 2f4698818b7f9cbdcf0c03b3b021b47ee98328e85463a79c4b214fadc3230149  ProjectThreshold-0.6.0-playtest7-windows-x64.zip</code></pre>
 
