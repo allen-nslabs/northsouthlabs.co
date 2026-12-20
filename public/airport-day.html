@@ -37,37 +37,37 @@ footer{border-top:1px solid var(--line);padding-top:22px}kbd{font:500 13px ui-mo
 </head>
 <body>
 <main>
-<header><a href="/">North South Labs</a><span>Mac playtest &nbsp; / &nbsp; Preview 1</span></header>
+<header><a href="/">North South Labs</a><span>Mac playtest &nbsp; / &nbsp; Preview 2</span></header>
 <div class="row">
 <h1><svg viewBox="0 0 24 24" aria-hidden="true"><path transform="rotate(38 12 12)" d="M12 1c1 0 1.5 1.4 1.5 3v5L22 14v2l-8.5-2.6v5.4l3 2.2v1.5L12 21.3l-4.5 1.2V21l3-2.2v-5.4L2 16v-2l8.5-5V4C10.5 2.4 11 1 12 1Z"/></svg>Airport Day</h1>
-<a class="cta" href="/airport-day/mac">Download Preview 1 for Mac <span aria-hidden="true">↓</span></a>
+<a class="cta" href="/airport-day/mac">Download Preview 2 for Mac <span aria-hidden="true">↓</span></a>
 </div>
-<p>It’s 6 AM. Three gates are ready for the first flights. Sign an airline, follow a passenger through the terminal and see how your layout affects the morning rush.</p>
-<p class="meta"><strong>Apple silicon · macOS 14 or later · 507.3 MB ZIP</strong> &nbsp;·&nbsp; Unreal runtime included &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#terms">Preview license</a></p>
+<p>Start with an empty plot, build a terminal and sign your first airline. Save halfway through construction or jump straight into a working airport with <strong>Prebuilt</strong>.</p>
+<p class="meta"><strong>Apple silicon · macOS 14 or later · 726.9 MB ZIP</strong> &nbsp;·&nbsp; Unreal runtime included &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#terms">Preview license</a></p>
 <figure>
-<a id="full" href="/airport-day-files/apron.webp"><img id="view" src="/airport-day-files/apron.webp" width="1920" height="1080" alt="A regional aircraft at gate A2 with a service truck and baggage carts"></a>
+<a id="full" href="/airport-day-files/operations-2.webp"><img id="view" src="/airport-day-files/operations-2.webp" width="1920" height="1080" alt="An active airport with the flight board, gate status and the operations dock"></a>
 <figcaption><span>In-game capture · Select the image for full resolution</span>
 <nav aria-label="Game screenshots">
-<button aria-pressed="true" data-image="apron" data-alt="A regional aircraft at gate A2 with a service truck and baggage carts">Ramp</button>
-<button aria-pressed="false" data-image="traffic" data-alt="Passenger counts across the departures floor during the morning rush">Traffic</button>
-<button aria-pressed="false" data-image="claim" data-alt="An arriving passenger waits for a checked bag at the carousel">Baggage claim</button>
+<button aria-pressed="true" data-image="operations-2" data-alt="An active airport with the flight board, gate status and the operations dock">Operations</button>
+<button aria-pressed="false" data-image="build-2" data-alt="The construction catalogue and opening checklist on the airport plot">Build</button>
+<button aria-pressed="false" data-image="queues-2" data-alt="Passengers waiting outside arrivals during the first shift">Queues</button>
 </nav></figcaption>
 </figure>
 <section>
-<article><h2>Run the first flights</h2><p>In <strong>Deals</strong>, select <strong>Sign offer</strong>, then <strong>Dispatch flights</strong>. Give the simulation a few seconds to plan 492 journeys. Press <kbd>O</kbd> to toggle operations and <kbd>Space</kbd> to pause or resume.</p></article>
-<article><h2>Test your layout</h2><p>Choose <strong>Traffic → Finish cycle</strong> to pause for construction. Add a security lane on Departures, then select <strong>Next cycle</strong> and compare the waiting times. Press <kbd>C</kbd> to return to the terminal camera.</p></article>
+<article><h2>Build at your own pace</h2><p>Pick a category along the bottom or follow <strong>Starter kits</strong>. The gold button on the map places the selected project. Open <strong>Save / Load</strong> to save a draft. After relaunching, use the same menu on the empty plot to continue.</p></article>
+<article><h2>Run the first flights</h2><p>Choose <strong>Operations → Airlines → Sign offer → Dispatch flights</strong>. Use <strong>Lines</strong> to see where people are waiting. Press <kbd>Space</kbd> to pause or <kbd>K</kbd> to change speed. To expand, choose <strong>Build → Finish &amp; build</strong>.</p></article>
 </section>
 <details id="install" open><summary>Verify and open the Mac app</summary>
-<p>Save <strong>AirportDay-Preview-1-Mac-arm64.zip</strong> in Downloads. To check the file, run this in Terminal and look for <strong>OK</strong>.</p>
+<p>Save <strong>AirportDay-Preview-2-Mac-arm64.zip</strong> in Downloads. To check the file, run this in Terminal and look for <strong>OK</strong>.</p>
 <pre><code>cd ~/Downloads &amp;&amp;
-echo 'ddc1bf495eeede01344a2e53ed00c01c4f5dbd8ebddfb42f76a48a41d3d9655b  AirportDay-Preview-1-Mac-arm64.zip' | shasum -a 256 -c -</code></pre>
+echo '8e42b9e39b5c3fe5493268c5e107a702316ac19142ab86e7f7669e7e5c1013a1  AirportDay-Preview-2-Mac-arm64.zip' | shasum -a 256 -c -</code></pre>
 <p>Double-click the ZIP in Finder, then open <strong>Airport Day.app</strong>. This preview is ad hoc signed and has no Apple notarization. If macOS blocks it, see <a href="https://support.apple.com/en-us/102445">Apple’s app security guidance</a>.</p>
-<p>Day A and Day B saves stay on this Mac. Select a slot and choose Save twice to confirm. Use Load twice to resume.</p>
+<p>Save manually before quitting. <strong>Draft A and B</strong> hold unfinished airports. <strong>Port A and B</strong> hold operating airports and later expansions. Saves stay on this Mac. The earlier preview used separate Day slots.</p>
 </details>
 <details id="terms"><summary>Preview license and notices</summary>
 <p>By using this free preview, you agree to the following terms. North South Labs LLC permits you to install and run this preview for playtesting. The bundled Unreal Engine technology and content may be used only as an inseparable part of this preview for that purpose.</p>
 <p>To the extent permitted by law, North South Labs LLC disclaims all representations, warranties, conditions and liabilities concerning the included Unreal Engine technology and licensed content. The preview is provided as is. Third-party components remain subject to their respective licenses. See Contents/Resources/Notices and Contents/UE/NOTICES.txt inside the app.</p></details>
-<footer><span>© 2026 North South Labs LLC</span><a href="https://github.com/allen-nslabs/airport-day-releases/releases/download/unreal-preview-1/SHA256SUMS.txt">SHA-256 checksum</a></footer>
+<footer><span>© 2026 North South Labs LLC</span><a href="https://github.com/allen-nslabs/airport-day-releases/releases/download/unreal-preview-2/SHA256SUMS.txt">SHA-256 checksum</a></footer>
 </main>
 <script>
 const view=document.getElementById('view'), full=document.getElementById('full');
