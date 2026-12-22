@@ -22,12 +22,12 @@
     },
     {
       "source": "/threshold/mac",
-      "destination": "https://github.com/allen-nslabs/project-threshold-releases/releases/download/unreal-preview-19/Threshold-Unreal-Preview-19-Mac-arm64.zip",
+      "destination": "https://github.com/allen-nslabs/project-threshold-releases/releases/download/unreal-preview-21/Threshold-Unreal-Preview-21-Mac-arm64.zip",
       "permanent": false
     },
     {
       "source": "/threshold/coop",
-      "destination": "https://github.com/allen-nslabs/project-threshold-releases/releases/download/unreal-preview-19/Threshold-Preview-19-Coop-Mac-arm64.zip",
+      "destination": "https://github.com/allen-nslabs/project-threshold-releases/releases/download/unreal-preview-21/Threshold-Preview-21-Coop-Mac-arm64.zip",
       "permanent": false
     },
     {
