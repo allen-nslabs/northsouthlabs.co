@@ -41,6 +41,11 @@
       "permanent": false
     },
     {
+      "source": "/yellow-shift/island-mac",
+      "destination": "https://github.com/allen-nslabs/yellow-shift-releases/releases/download/island-test-1/YellowShift-Download-0.9.25.zip",
+      "permanent": false
+    },
+    {
       "source": "/yellow-shift/browser",
       "destination": "/yellow-shift-files/YellowShift-0.5.1-mac.zip",
       "permanent": false
