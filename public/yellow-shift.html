@@ -75,7 +75,7 @@ set -e
 cd "$(mktemp -d "$HOME/Downloads/YellowShift.XXXXXX")"
 url='https://github.com/allen-nslabs/yellow-shift-releases/releases/download/unreal-preview-6/'
 for i in 01 02 03; do
-  curl -q -fL --proto '=https' --retry 3 -o part "$urlYellowShift-0.9.24-Mac-arm64.zip.part$i"
+  curl -q -fL --proto '=https' --retry 3 -o part "${url}YellowShift-0.9.24-Mac-arm64.zip.part$i"
   cat part &gt;&gt; game.zip
   rm part
 done
