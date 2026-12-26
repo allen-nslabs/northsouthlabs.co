@@ -6,6 +6,11 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/space/mac",
+      "destination": "https://github.com/allen-nslabs/space-industrialization-releases/releases/download/unreal-preview-1/SpaceIndustrialization-Preview-1-Mac-arm64.zip",
+      "permanent": false
+    },
+    {
       "source": "/airport-day/mac",
       "destination": "https://github.com/allen-nslabs/airport-day-releases/releases/download/unreal-preview-3/AirportDay-Preview-3-Mac-arm64.zip",
       "permanent": false
@@ -62,6 +67,15 @@
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/space(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
         }
       ]
     },

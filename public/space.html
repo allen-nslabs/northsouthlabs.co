@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space Industrialization — Mac playtest · North South Labs</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1320">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#0b1320;--paper:#f3f1ea;--dim:#b9c4ce;--line:#2a394a;--mint:#64ecd2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1024px;margin:auto;padding:40px 28px}
+header,footer,.row,figcaption,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:20px;font-size:13px;color:var(--mint)}
+header a{font-size:12px;letter-spacing:.21em;text-transform:uppercase;text-decoration:none}
+h1,h2{font-family:Manrope,system-ui,sans-serif;font-weight:550;letter-spacing:-.035em;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5.4vw,56px)}h2{font-size:22px}
+.row{margin:32px 0 18px}p{color:var(--dim);margin:10px 0 0}
+a{color:var(--paper);text-underline-offset:3px}
+h1 svg{width:.85em;height:.85em;fill:var(--mint);vertical-align:-.01em;margin-right:.24em}
+.cta{background:var(--mint);color:var(--ink);font-weight:650;padding:13px 22px;border-radius:4px;text-decoration:none;display:inline-flex;align-items:center;gap:24px}
+.cta:hover{background:#a6ffef}a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.meta,footer,figcaption,button{font-size:13px;color:var(--dim)}
+figure{margin:24px 0 0}figure a,img{display:block}img{width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+figcaption{margin-top:12px}nav{gap:6px}button{background:none;border:1px solid var(--line);border-radius:20px;font-family:inherit;cursor:pointer;padding:7px 14px}
+button:hover,button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
+section{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin:32px 0}
+strong,kbd{color:var(--paper)}article p,details p{font-size:15px}
+details{border-top:1px solid var(--line);padding:18px 0}summary{cursor:pointer}
+pre{background:#121e2d;margin:12px 0 0;padding:14px;font:13px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding-top:22px}kbd{font:500 13px ui-monospace,Menlo,monospace;border:1px solid #496078;border-radius:4px;padding:2px 5px}
+@media(max-width:680px){main{padding:23px 18px}header a{font-size:11px}.row{margin-top:28px}.cta{width:100%;justify-content:center}section{grid-template-columns:1fr;gap:24px}nav{width:100%}button{flex:auto;padding-inline:9px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="/">North South Labs</a><span>Mac playtest &nbsp; / &nbsp; Preview 1</span></header>
+<div class="row">
+<h1>Space Industrialization</h1>
+<a class="cta" href="/space/mac">Download Preview 1 for Mac <span aria-hidden="true">↓</span></a>
+</div>
+<p>Build a launch company on real coastline. Start from empty land in Florida, Texas or Louisiana, or take over a working heavy launch site at <strong>Boca Chica</strong> with two towers, two rockets and $80M of debt.</p>
+<p class="meta"><strong>Apple silicon · macOS 14 or later · 438.3 MB ZIP</strong> &nbsp;·&nbsp; Unreal runtime included &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#terms">Preview license</a></p>
+<figure>
+<a id="full" href="/space-files/launch-1.webp"><img id="view" src="/space-files/launch-1.webp" width="1600" height="900" alt="A heavy rocket leaving its tower while a crane rebuilds the second tower"></a>
+<figcaption><span>In-game capture · Select the image for full size</span>
+<nav aria-label="Game screenshots">
+<button aria-pressed="true" data-image="launch-1" data-alt="A heavy rocket leaving its tower while a crane rebuilds the second tower">Launch</button>
+<button aria-pressed="false" data-image="site-1" data-alt="Two launch towers, propellant tanks and roads near the beach">Launch site</button>
+<button aria-pressed="false" data-image="start-1" data-alt="The start screen with three sites and the Boca Chica Takeover scenario">Start screen</button>
+</nav></figcaption>
+</figure>
+<section>
+<article><h2>Boca Chica Takeover</h2><p>Launch 24 times within 12 months, before year 4. Few customers need heavy rockets, so launch your own internet satellites from the <strong>Fleet</strong> tab, and keep some cash in reserve.</p></article>
+<article><h2>Controls</h2><p><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> move, <kbd>Q</kbd> <kbd>E</kbd> turn, scroll to zoom. <kbd>Space</kbd> pauses, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> set the speed and <kbd>R</kbd> rotates a building before you place it.</p></article>
+</section>
+<details id="install" open><summary>Verify and open the Mac app</summary>
+<p>Save <strong>SpaceIndustrialization-Preview-1-Mac-arm64.zip</strong> in Downloads. To check the file, run this in Terminal and look for <strong>OK</strong>.</p>
+<pre><code>cd ~/Downloads &amp;&amp;
+echo 'cc76a33c0ae5390ed32e066db843d2fb3b69bc5f9ce4ce51643c16143a567e5d  SpaceIndustrialization-Preview-1-Mac-arm64.zip' | shasum -a 256 -c -</code></pre>
+<p>Double-click the ZIP in Finder, then open <strong>Space Industrialization.app</strong>. This preview is ad hoc signed and has no Apple notarization, so macOS blocks it the first time. Close the message, open <strong>System Settings → Privacy &amp; Security</strong>, scroll down and choose <strong>Open Anyway</strong>. See <a href="https://support.apple.com/en-us/102445">Apple’s app security guidance</a>.</p>
+<p>There is one save slot and no autosave. Choose <strong>Save</strong> in the top bar before you quit. Saves stay on this Mac. This early playtest has development art and no sound.</p>
+</details>
+<details id="terms"><summary>Preview license and notices</summary>
+<p>By using this free preview, you agree to the following terms. North South Labs LLC permits you to install and run this preview for playtesting. The bundled Unreal Engine technology and content may be used only as an inseparable part of this preview for that purpose.</p>
+<p>To the extent permitted by law, North South Labs LLC disclaims all representations, warranties, conditions and liabilities concerning the included Unreal Engine technology and licensed content. The preview is provided as is. Third-party components remain subject to their respective licenses. See Contents/Resources/Notices and Contents/UE/NOTICES.txt inside the app.</p></details>
+<p class="meta">Working title. Fictional company, not affiliated with any launch provider. Terrain: USGS 3DEP. Boca Chica building positions © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL. Textures: Poly Haven, CC0.</p>
+<footer><span>© 2026 North South Labs LLC</span><a href="https://github.com/allen-nslabs/space-industrialization-releases/releases/download/unreal-preview-1/SHA256SUMS.txt">SHA-256 checksum</a></footer>
+</main>
+<script>
+const view=document.getElementById('view'), full=document.getElementById('full');
+const tabs=document.querySelectorAll('button[data-image]');
+for(const tab of tabs) tab.addEventListener('click',()=>{
+  for(const item of tabs) item.setAttribute('aria-pressed',String(item===tab));
+  view.alt=tab.dataset.alt;
+  full.href=view.src='/space-files/'+tab.dataset.image+'.webp';
+});
+</script>
+</body>
+</html>

@@ -45,6 +45,12 @@ The unlisted page at `/airport-day` offers the Apple silicon preview through `/a
 
 For a new preview, test the extracted app, verify its signature, review notices and confirm the scope of publication. Use a new tag and versioned ZIP with a matching `SHA256SUMS.txt`. Refresh the page, screenshots, checksum and temporary redirect together. Check the signed-out download after deployment.
 
+## Space Industrialization playtest
+
+The unlisted page at `/space` offers the Apple silicon preview through `/space/mac`, a pinned asset in the public [release repository](https://github.com/allen-nslabs/space-industrialization-releases/releases). That repository holds only a README and packages. The name is a working title.
+
+For a new preview, run `tools/package.sh build` and `tools/package.sh zip <number>` in the game project, test the extracted app, then publish the ZIP and `SHA256SUMS.txt` under a new tag. Update the redirect, checksum, size and screenshots in one commit and check the signed-out download.
+
 ## Project Threshold downloads
 
 `public/threshold.html` serves the unlisted playtest page at `/threshold`. Builds are public
