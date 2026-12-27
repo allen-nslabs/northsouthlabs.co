@@ -37,43 +37,44 @@ footer{border-top:1px solid var(--line);padding-top:22px}kbd{font:500 13px ui-mo
 </head>
 <body>
 <main>
-<header><a href="/">North South Labs</a><span>Mac playtest &nbsp; / &nbsp; Preview 5</span></header>
+<header><a href="/">North South Labs</a><span>Mac playtest &nbsp; / &nbsp; Preview 6</span></header>
 <div class="row">
 <h1>Space Industrialization</h1>
-<a class="cta" href="/space/mac">Download Preview 5 for Mac <span aria-hidden="true">↓</span></a>
+<a class="cta" href="/space/mac">Download Preview 6 for Mac <span aria-hidden="true">↓</span></a>
 </div>
 <p>Build a launch company on real coastline. Start from empty land in Florida, Texas or Louisiana and play two acts, from your first contract to a module in orbit, or take over a working heavy launch site at <strong>Boca Chica</strong> with two towers, two rockets and $80M of debt.</p>
 <p class="meta"><strong>Apple silicon · macOS 14 or later · 439.8 MB ZIP</strong> &nbsp;·&nbsp; Unreal runtime included &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#terms">Preview license</a></p>
 <figure>
-<a id="full" href="/space-files/orbit-5.webp"><img id="view" src="/space-files/orbit-5.webp" width="1600" height="900" alt="Satellites on their orbits around the Earth, with the panel that counts them"></a>
+<a id="full" href="/space-files/orbit-6.webp"><img id="view" src="/space-files/orbit-6.webp" width="1600" height="900" alt="Satellites on their orbits around the Earth, with the panel that counts them"></a>
 <figcaption><span>In-game capture · Select the image for full size</span>
 <nav aria-label="Game screenshots">
-<button aria-pressed="true" data-image="orbit-5" data-alt="Satellites on their orbits around the Earth, with the panel that counts them">Orbit view</button>
+<button aria-pressed="true" data-image="orbit-6" data-alt="Satellites on their orbits around the Earth, with the panel that counts them">Orbit view</button>
 <button aria-pressed="false" data-image="catch-4" data-alt="The launch tower catching a heavy booster on its arms">Tower catch</button>
 <button aria-pressed="false" data-image="port-4" data-alt="The recovery port with its pier and harbor crane, next to the ground station">Recovery port</button>
 <button aria-pressed="false" data-image="base-4" data-alt="The rocket factory with labels, launch schedule and build menu">Your base</button>
 <button aria-pressed="false" data-image="money-4" data-alt="The money report with income and costs by source">Money report</button>
-<button aria-pressed="false" data-image="load-5" data-alt="A heavy ship releasing a full load of large internet satellites above the Earth">Satellites</button>
+<button aria-pressed="false" data-image="load-5" data-alt="A heavy ship releasing a full load of large internet satellites above the Earth">Large satellites</button>
+<button aria-pressed="false" data-image="small-6" data-alt="Small internet satellites opening their solar wings after a medium launch">Small satellites</button>
 <button aria-pressed="false" data-image="ai-5" data-alt="The AI compute satellite with its solar wings and tall radiator open">AI satellite</button>
 </nav></figcaption>
 </figure>
 <section>
-<article style="grid-column:1/-1"><h2>New in Preview 5</h2><p>Press <kbd>O</kbd>, or zoom all the way out, to see your satellites around the Earth with day, night and city lights. The satellites now follow real designs: the large internet satellite is about 45 m across, and the AI compute satellite is 75 m across, after a design that has been shown but has not flown. A heavy rocket takes 20 internet satellites at a time, or 26 after research, like the first real loads. Start a new game to get the larger loads.</p></article>
-<article><h2>Boca Chica Takeover</h2><p>Launch 24 times within 12 months, before year 4. Few customers need heavy rockets, so launch your own internet satellites from the <strong>Fleet</strong> tab, and keep some cash in reserve.</p></article>
+<article style="grid-column:1/-1"><h2>New in Preview 6</h2><p>A medium rocket now takes 20 small internet satellites, and up to 29 with research and a recovery port, which matches the largest real load on a rocket of this size. Each one carries a fifth of what a large satellite does, and the game shows how much of the internet market you can serve. Boca Chica Takeover is stricter: the bank no longer steps in when the money runs out. Start a new game to get these changes.</p></article>
+<article><h2>Boca Chica Takeover</h2><p>Launch 24 times within 12 months, before year 4. Few customers need heavy rockets, so launch your own internet satellites from the <strong>Fleet</strong> tab, and keep some cash in reserve, because the bank won’t lend you more if you run out.</p></article>
 <article><h2>Controls</h2><p><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> move, <kbd>Q</kbd> <kbd>E</kbd> turn, scroll to zoom. <kbd>Space</kbd> pauses, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> set the speed, <kbd>R</kbd> rotates a building before you place it and <kbd>Esc</kbd> opens the menu. <kbd>O</kbd> shows your satellites in orbit, <kbd>M</kbd> opens the money report, <kbd>L</kbd> hides the labels and <kbd>H</kbd> hides every panel.</p></article>
 </section>
 <details id="install" open><summary>Verify and open the Mac app</summary>
-<p>Save <strong>SpaceIndustrialization-Preview-5-Mac-arm64.zip</strong> in Downloads. To check the file, run this in Terminal and look for <strong>OK</strong>.</p>
+<p>Save <strong>SpaceIndustrialization-Preview-6-Mac-arm64.zip</strong> in Downloads. To check the file, run this in Terminal and look for <strong>OK</strong>.</p>
 <pre><code>cd ~/Downloads &amp;&amp;
-echo '32b4616ed941f438d74eebbe9fef3ef005df2e67a08de15e1fc9325a5115d618  SpaceIndustrialization-Preview-5-Mac-arm64.zip' | shasum -a 256 -c -</code></pre>
+echo '26b2b060d4ea16b0f50c33aed2d404028e04f3322609420c06f02223b255b210  SpaceIndustrialization-Preview-6-Mac-arm64.zip' | shasum -a 256 -c -</code></pre>
 <p>Double-click the ZIP in Finder, then open <strong>Space Industrialization.app</strong>. This preview is ad hoc signed and has no Apple notarization, so macOS blocks it the first time. Close the message, open <strong>System Settings → Privacy &amp; Security</strong>, scroll down and choose <strong>Open Anyway</strong>. See <a href="https://support.apple.com/en-us/102445">Apple’s app security guidance</a>.</p>
-<p>To replace an older preview, quit it first and let Finder replace the app. The game saves itself while you play and when you quit. Saves from Previews 1 to 4 still load and keep their old rules. Saves stay on this Mac. This is an early playtest with development art.</p>
+<p>To replace an older preview, quit it first and let Finder replace the app. The game saves itself while you play and when you quit. Saves from Previews 1 to 5 still load and keep their old rules. Saves stay on this Mac. This is an early playtest with development art.</p>
 </details>
 <details id="terms"><summary>Preview license and notices</summary>
 <p>By using this free preview, you agree to the following terms. North South Labs LLC permits you to install and run this preview for playtesting. The bundled Unreal Engine technology and content may be used only as an inseparable part of this preview for that purpose.</p>
 <p>To the extent permitted by law, North South Labs LLC disclaims all representations, warranties, conditions and liabilities concerning the included Unreal Engine technology and licensed content. The preview is provided as is. Third-party components remain subject to their respective licenses. See Contents/Resources/Notices and Contents/UE/NOTICES.txt inside the app.</p></details>
 <p class="meta">Working title. Fictional company, not affiliated with any launch provider. Terrain: USGS 3DEP. Maps of the Earth: NASA Earth Observatory. Boca Chica building positions © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL. Textures: Poly Haven, CC0. Sound and music made for this game.</p>
-<footer><span>© 2026 North South Labs LLC</span><a href="https://github.com/allen-nslabs/space-industrialization-releases/releases/download/unreal-preview-5/SHA256SUMS.txt">SHA-256 checksum</a></footer>
+<footer><span>© 2026 North South Labs LLC</span><a href="https://github.com/allen-nslabs/space-industrialization-releases/releases/download/unreal-preview-6/SHA256SUMS.txt">SHA-256 checksum</a></footer>
 </main>
 <script>
 const view=document.getElementById('view'), full=document.getElementById('full');
