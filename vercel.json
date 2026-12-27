@@ -7,7 +7,7 @@
   "redirects": [
     {
       "source": "/space/mac",
-      "destination": "https://github.com/allen-nslabs/space-industrialization-releases/releases/download/unreal-preview-2/SpaceIndustrialization-Preview-2-Mac-arm64.zip",
+      "destination": "https://github.com/allen-nslabs/space-industrialization-releases/releases/download/unreal-preview-3/SpaceIndustrialization-Preview-3-Mac-arm64.zip",
       "permanent": false
     },
     {
