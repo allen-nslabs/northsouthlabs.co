@@ -6,6 +6,11 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/timber-to-towers/mac",
+      "destination": "https://github.com/allen-nslabs/timber-to-towers-releases/releases/download/unreal-preview-1/TimberToTowers-Preview-1-Mac-arm64.zip",
+      "permanent": false
+    },
+    {
       "source": "/space/mac",
       "destination": "https://github.com/allen-nslabs/space-industrialization-releases/releases/download/unreal-preview-6/SpaceIndustrialization-Preview-6-Mac-arm64.zip",
       "permanent": false
@@ -67,6 +72,15 @@
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/timber-to-towers(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
         }
       ]
     },

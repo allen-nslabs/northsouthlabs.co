@@ -51,6 +51,12 @@ The unlisted page at `/space` offers the Apple silicon preview through `/space/m
 
 For a new preview, run `tools/package.sh build` and `tools/package.sh zip <number>` in the game project, test the extracted app, then publish the ZIP and `SHA256SUMS.txt` under a new tag. Update the redirect, checksum, size and screenshots in one commit and check the signed-out download.
 
+## Timber to Towers playtest
+
+The unlisted page at `/timber-to-towers` offers the Apple silicon preview through `/timber-to-towers/mac`, a pinned asset in the public [release repository](https://github.com/allen-nslabs/timber-to-towers-releases/releases). That repository holds only a README and packages. The name is a working title.
+
+For a new preview, run `Tools/package.sh` and `Tools/release.sh <number>` in the game project, test the extracted app, then publish the ZIP and `SHA256SUMS.txt` under a new tag. Update the redirect, checksum, size and screenshots in one commit and check the signed-out download.
+
 ## Project Threshold downloads
 
 `public/threshold.html` serves the unlisted playtest page at `/threshold`. Builds are public
