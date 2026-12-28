@@ -37,37 +37,39 @@ footer{border-top:1px solid var(--line);padding-top:22px}kbd{font:500 13px ui-mo
 </head>
 <body>
 <main>
-<header><a href="/">North South Labs</a><span>Mac playtest &nbsp; / &nbsp; Preview 3</span></header>
+<header><a href="/">North South Labs</a><span>Mac playtest &nbsp; / &nbsp; Preview 4</span></header>
 <div class="row">
 <h1><svg viewBox="0 0 24 24" aria-hidden="true"><path transform="rotate(38 12 12)" d="M12 1c1 0 1.5 1.4 1.5 3v5L22 14v2l-8.5-2.6v5.4l3 2.2v1.5L12 21.3l-4.5 1.2V21l3-2.2v-5.4L2 16v-2l8.5-5V4C10.5 2.4 11 1 12 1Z"/></svg>Airport Day</h1>
-<a class="cta" href="/airport-day/mac">Download Preview 3 for Mac <span aria-hidden="true">↓</span></a>
+<a class="cta" href="/airport-day/mac">Download Preview 4 for Mac <span aria-hidden="true">↓</span></a>
 </div>
-<p>Build a two-gate airport, fly your first morning and decide whether to expand. In <strong>Third Gate</strong>, a new airline wants a peak slot. Can you afford the land, the gate and a second screening lane?</p>
-<p class="meta"><strong>Apple silicon · macOS 14 or later · 726.9 MB ZIP</strong> &nbsp;·&nbsp; Unreal runtime included &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#terms">Preview license</a></p>
+<p>Pick real ground near Asheville or Boise, build an airport on it and make it pay. Your <strong>reputation</strong> decides how many people want to fly, and what you build decides your reputation. Grow from two gates to six.</p>
+<p class="meta"><strong>Apple silicon · macOS 14 or later · 810.8 MB ZIP</strong> &nbsp;·&nbsp; Unreal runtime included &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#terms">Preview license</a></p>
 <figure>
-<a id="full" href="/airport-day-files/flights-3.webp"><img id="view" src="/airport-day-files/flights-3.webp" width="1920" height="1080" alt="A jet at the new gate with the Third Gate flight schedule open"></a>
+<a id="full" href="/airport-day-files/sites-4.webp"><img id="view" src="/airport-day-files/sites-4.webp" width="1920" height="1080" alt="Choosing between three building sites in the hills near Asheville, each with its price, demand and drawbacks"></a>
 <figcaption><span>In-game capture · Select the image for full resolution</span>
 <nav aria-label="Game screenshots">
-<button aria-pressed="true" data-image="flights-3" data-alt="A jet at the new gate with the Third Gate flight schedule open">Third Gate</button>
-<button aria-pressed="false" data-image="build-3" data-alt="A two-gate terminal ready to open, with the construction menu and opening checklist">Build</button>
-<button aria-pressed="false" data-image="boarding-3" data-alt="Passengers seated and waiting to board at gate A2">Boarding</button>
+<button aria-pressed="true" data-image="sites-4" data-alt="Choosing between three building sites in the hills near Asheville, each with its price, demand and drawbacks">Sites</button>
+<button aria-pressed="false" data-image="airfield-4" data-alt="The whole airfield from above, with cash, reputation and travelers along the top and one flight's income and costs listed">Airfield</button>
+<button aria-pressed="false" data-image="build-4" data-alt="Planning an addition to the terminal with the comfort map on">Build</button>
+<button aria-pressed="false" data-image="profit-4" data-alt="The flight profit map, with each stand colored by what its flight earns">Profit</button>
 </nav></figcaption>
 </figure>
 <section>
-<article><h2>Open your airport</h2><p>Follow the eight <strong>Starter kits</strong> projects to build A2 and B2. Save a draft, then choose <strong>Start Third Gate → Confirm opening</strong>. For the original airport mode, choose <strong>Operations</strong> instead.</p></article>
-<article><h2>Bring in a second airline</h2><p>Open <strong>Land</strong> to fund A5 with Summit. Keep Coast flying while the gate is built. After the first morning, check <strong>Leasing</strong> for a second screening lane before accepting the peak offer.</p></article>
+<article><h2>Open your airport</h2><p>Choose a site, then follow the gold <strong>Show next step</strong> button through eight starter projects. Choose <strong>Go to operations</strong>, sign an airline and dispatch your first flights.</p></article>
+<article><h2>Grow it while it runs</h2><p><strong>Market</strong> shows who wants to fly. <strong>Upgrades</strong> sells solar roofs and airfield buildings. <strong>Build</strong> adds gates, rooms and shops while flights continue. Press <kbd>M</kbd> for map views and <kbd>Z</kbd> for the whole airfield.</p></article>
 </section>
 <details id="install" open><summary>Verify and open the Mac app</summary>
-<p>Save <strong>AirportDay-Preview-3-Mac-arm64.zip</strong> in Downloads. To check the file, run this in Terminal and look for <strong>OK</strong>.</p>
+<p>Save <strong>AirportDay-Preview-4-Mac-arm64.zip</strong> in Downloads. To check the file, run this in Terminal and look for <strong>OK</strong>.</p>
 <pre><code>cd ~/Downloads &amp;&amp;
-echo 'd3dabbf15edaf95f6dd2b53376be85fcc42fa2b3a6b4fb3f5144432c01f46cb8  AirportDay-Preview-3-Mac-arm64.zip' | shasum -a 256 -c -</code></pre>
+echo '7a6cb1108623ac15d7f0ce2f72fb2ebf1e60de9cb07f27d9d78b93e0a0c308be  AirportDay-Preview-4-Mac-arm64.zip' | shasum -a 256 -c -</code></pre>
 <p>Double-click the ZIP in Finder, then open <strong>Airport Day.app</strong>. This preview is ad hoc signed and has no Apple notarization. If macOS blocks it, see <a href="https://support.apple.com/en-us/102445">Apple’s app security guidance</a>.</p>
-<p>Save manually before quitting. In Third Gate, choose <strong>Save → Confirm</strong>. On relaunch, choose <strong>Load P2 → Confirm</strong> on the empty plot. Construction drafts and regular Operations airports use <strong>Save / Load</strong>. Saves stay on this Mac.</p>
+<p>Save manually before quitting. The folder button at the top right has <strong>Draft A and B</strong> during construction and <strong>Port A and B</strong> after opening. Saves stay on this Mac, and saves from this version do not open in older previews. <a href="https://github.com/allen-nslabs/airport-day-releases/releases/tag/unreal-preview-3">Preview 3</a> is still available.</p>
 </details>
 <details id="terms"><summary>Preview license and notices</summary>
 <p>By using this free preview, you agree to the following terms. North South Labs LLC permits you to install and run this preview for playtesting. The bundled Unreal Engine technology and content may be used only as an inseparable part of this preview for that purpose.</p>
-<p>To the extent permitted by law, North South Labs LLC disclaims all representations, warranties, conditions and liabilities concerning the included Unreal Engine technology and licensed content. The preview is provided as is. Third-party components remain subject to their respective licenses. See Contents/Resources/Notices and Contents/UE/NOTICES.txt inside the app.</p></details>
-<footer><span>© 2026 North South Labs LLC</span><a href="https://github.com/allen-nslabs/airport-day-releases/releases/download/unreal-preview-3/SHA256SUMS.txt">SHA-256 checksum</a></footer>
+<p>To the extent permitted by law, North South Labs LLC disclaims all representations, warranties, conditions and liabilities concerning the included Unreal Engine technology and licensed content. The preview is provided as is. Third-party components remain subject to their respective licenses. See Contents/Resources/Notices and Contents/UE/NOTICES.txt inside the app.</p>
+<p>Terrain is shaped from US government data: USGS 3D Elevation Program and National Hydrography Dataset, NLCD 2021, USDA NAIP, US Census Bureau TIGER/Line and FEMA flood hazard data. Those agencies do not endorse this game. Sites, prices and demand are invented for play. Do not use them for real flood, land or flight decisions.</p></details>
+<footer><span>© 2026 North South Labs LLC</span><a href="https://github.com/allen-nslabs/airport-day-releases/releases/download/unreal-preview-4/SHA256SUMS.txt">SHA-256 checksum</a></footer>
 </main>
 <script>
 const view=document.getElementById('view'), full=document.getElementById('full');
