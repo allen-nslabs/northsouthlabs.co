@@ -44,37 +44,38 @@ h2{margin-bottom:8px}.web{margin-top:40px;border-top:1px solid var(--line);paddi
 </head>
 <body>
 <main>
-<header><a href="/">North South Labs</a><span>Manhattan &nbsp; / &nbsp; Island test 1</span></header>
+<header><a href="/">North South Labs</a><span>Manhattan &nbsp; / &nbsp; Island test 3</span></header>
 <div class="row"><h1><b aria-hidden="true">///</b> Yellow Shift</h1>
 <a class="cta" href="/yellow-shift/island-mac">Download test build for Mac <span aria-hidden="true">↓</span></a></div>
-<p>All of Manhattan’s city streets, Inwood to Battery Park City, with traffic, signals, pedestrians and fares. This is a work-in-progress test. The regular download is <a href="/yellow-shift">Preview 6</a>.</p>
-<p class="meta"><strong>Apple silicon · macOS 14 or later · 4.99 GB download</strong> &nbsp;·&nbsp; 11 GB free for setup</p>
+<p>All of Manhattan’s city streets, Inwood to Battery Park City, with traffic, signals, pedestrians and fares. This is the newest build and still a work in progress. The regular download is <a href="/yellow-shift">Preview 6</a>.</p>
+<p class="meta"><strong>Apple silicon · macOS 14 or later · 5.83 GB download</strong> &nbsp;·&nbsp; 13 GB free for setup</p>
 <p>Open the ZIP and launch <strong>Yellow Shift Download</strong>. Choose a folder. The helper downloads 4 parts from GitHub, checks them and reveals <strong>YellowShift.app</strong> in Finder. Open it to play.</p>
 <p class="meta">Both apps are locally signed and lack Apple notarization. If macOS blocks either app, see <a href="https://support.apple.com/en-us/102445">Apple’s app security guidance</a>, or use the <a href="#direct">Terminal download</a>.</p>
-<figure class="hero"><img src="/yellow-shift-files/island-0925.jpg" width="1920" height="1080" alt="A yellow cab driving west on a tree-lined Harlem street between parked cars"><figcaption><span>In-game capture · West 123rd Street, Harlem</span></figcaption></figure>
-<section>
+<figure class="hero"><img src="/yellow-shift-files/island-0927.jpg" width="1920" height="1080" alt="A yellow cab crossing Delancey Street onto Norfolk Street, with a lit corner cafe and the in-game route map"><figcaption><span>In-game capture · Delancey and Norfolk Streets, Lower East Side</span></figcaption></figure>
+<section style="grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))">
 <article><h2>Choose a neighborhood</h2><p>Before moving on a fresh shift, press <kbd>N</kbd> to cycle 33 starting areas. The first nine are in and around Midtown. The next 24 cover the rest of the island.</p></article>
 <article><h2>Drive</h2><p><kbd>WASD</kbd> or arrow keys, <kbd>Space</kbd> to brake, <kbd>C</kbd> for the camera. Stop inside the mint pickup ring, then follow the blue route. <kbd>P</kbd> then <kbd>Q</kbd> quits.</p></article>
-<article><h2>Known limits</h2><p>Highways, bridges, tunnels and park drives are closed. Signal timing is invented. If frames drop, press <kbd>V</kbd> until Performance appears.</p></article>
+<article><h2>New since test 1</h2><p>Redrawn building fronts, shops with matching interiors, uptown hills and viaducts, the harbor, weather and seasons, detailed cabs, and heavier driving with jumps, rollovers and street furniture that breaks.</p></article>
+<article><h2>Known limits</h2><p>Highways, major bridges, tunnels and park drives are closed. Signal timing is invented. If frames drop, press <kbd>V</kbd> until Performance appears.</p></article>
 </section>
 <details id="direct" open><summary>Download from Terminal</summary>
 <p>This creates a new folder in Downloads, checks the game before extracting it and shows it in Finder.</p>
 <pre>(
 set -e
 cd "$(mktemp -d "$HOME/Downloads/YellowShift.XXXXXX")"
-url='https://github.com/allen-nslabs/yellow-shift-releases/releases/download/island-test-1/'
+url='https://github.com/allen-nslabs/yellow-shift-releases/releases/download/island-test-3/'
 for i in 01 02 03 04; do
-  curl -q -fL --proto '=https' --retry 3 -o part "${url}YellowShift-0.9.25-Mac-arm64.zip.part$i"
+  curl -q -fL --proto '=https' --retry 3 -o part "${url}YellowShift-0.9.27-Mac-arm64.zip.part$i"
   cat part &gt;&gt; game.zip
   rm part
 done
-echo 'fa5c375c4f36878be75b59997fb30f796adc395e62b2d53e8b9b2d44d4f1bce5  game.zip' | shasum -a 256 -c -
+echo '67a2366256461ffe44fa36d080f7b210c167b247593a77485057f2f2f235a223  game.zip' | shasum -a 256 -c -
 ditto -x -k game.zip .
 codesign --verify --strict --deep YellowShift.app
 rm game.zip
 open -R YellowShift.app
 )</pre>
-<p class="meta">Helper ZIP SHA-256: 52e7c1113040f806723e82acbb099c1e15dc3bece8c624b27ba67a3a239f1e6e. <a href="https://github.com/allen-nslabs/yellow-shift-releases/releases/download/island-test-1/SHA256SUMS.txt">All checksums</a></p>
+<p class="meta">Helper ZIP SHA-256: f9a9ce13911702045668e57f8dfeaa914ceb5103a8a5e62db6eff9c24aa2dcf5. <a href="https://github.com/allen-nslabs/yellow-shift-releases/releases/download/island-test-3/SHA256SUMS.txt">All checksums</a></p>
 </details>
 <details><summary>Capture credits</summary>
 <p class="meta">Adapted from <a href="https://huggingface.co/datasets/digitalrealitylab/HSRD-100">HSRD-100 by Digital Reality Lab</a> (2025), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Characters were reposed, rigged, shaded and animated. Motion from the <a href="https://mocap.cs.cmu.edu/">CMU Graphics Lab</a>. Facade studies use <a href="https://www.mapillary.com/">Mapillary</a> photographs under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Individual contributors and image links are listed in Contents/Resources/CREDITS.txt in the game bundle. Street geometry uses NYC open data. Signs are fictional.
