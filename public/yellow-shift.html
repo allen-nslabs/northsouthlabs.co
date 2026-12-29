@@ -45,47 +45,41 @@ h2{margin-bottom:8px}.web{margin-top:40px;border-top:1px solid var(--line);paddi
 <body>
 <main>
 
-<header><a href="/">North South Labs</a><span>Manhattan &nbsp; / &nbsp; Unreal Preview 6</span></header>
+<header><a href="/">North South Labs</a><span>Manhattan &nbsp; / &nbsp; Unreal Preview 7</span></header>
 <div class="row"><h1><b aria-hidden="true">///</b> Yellow Shift</h1>
-<a class="cta" href="/yellow-shift/mac">Download Preview 6 for Mac <span aria-hidden="true">↓</span></a></div>
-<p>Drive south from Midtown through Chelsea, Flatiron, Gramercy and Union Square. Look for the arched windows on East 14th, brick lofts on West 22nd and the branches overhead as you pull up to the curb.</p>
-<p class="meta"><strong>Apple silicon · macOS 14 or later · 4.50 GB download</strong> &nbsp;·&nbsp; 11 GB free for setup · <a href="#browser">Earlier browser game</a></p>
-<p>Open the ZIP and launch <strong>Yellow Shift Download</strong>. Choose a folder. The helper downloads three parts from GitHub, checks their SHA-256 hashes and reveals <strong>YellowShift.app</strong> in Finder. Open it to play. No account or Unreal installation required.</p>
+<a class="cta" href="/yellow-shift/mac">Download Preview 7 for Mac <span aria-hidden="true">↓</span></a></div>
+<p>Drive all of Manhattan’s city streets, Inwood to Battery Park City, with traffic, signals, pedestrians and fares. This is the newest build and still a work in progress.</p>
+<p class="meta"><strong>Apple silicon · macOS 14 or later · 5.83 GB download</strong> &nbsp;·&nbsp; 13 GB free for setup · <a href="#browser">Earlier browser game</a></p>
+<p>Open the ZIP and launch <strong>Yellow Shift Download</strong>. Choose a folder. The helper downloads four parts from GitHub, checks their SHA-256 hashes and reveals <strong>YellowShift.app</strong> in Finder. Open it to play. The first open can take about half a minute while macOS checks the game. No account or Unreal installation required.</p>
 <p class="meta">Both apps are locally signed and lack Apple notarization. If macOS blocks either app, see <a href="https://support.apple.com/en-us/102445">Apple’s app security guidance</a>. <a href="#verify">Checksums and direct download</a></p>
-<figure class="hero">
-<a id="frame" href="/yellow-shift-files/drive-0924.jpg"><img id="street" src="/yellow-shift-files/drive-0924.jpg" width="3840" height="2160" alt="Driver’s view of morning traffic and street trees near Union Square"></a>
-<figcaption><span>In-game capture · Select for full 4K resolution</span>
-<div class="switch" role="group" aria-label="Compare street views">
-<button type="button" data-view="drive" aria-pressed="true">Cab</button>
-<button type="button" data-view="trees" aria-pressed="false">Trees</button>
-<button type="button" data-view="facade" aria-pressed="false">Facade</button></div></figcaption>
-</figure>
-<section>
-<article><h2>First fare</h2><p>Drive with <kbd>WASD</kbd> or the arrow keys. Brake with <kbd>Space</kbd> inside the pickup ring. Follow the route to the destination. Press <kbd>P</kbd> to pause, then <kbd>Q</kbd> to quit.</p></article>
-<article><h2>Start farther south</h2><p>Before moving on a fresh shift, press <kbd>N</kbd> to cycle through neighborhoods. Six presses take you to Chelsea, seven to Flatiron, eight to Gramercy and nine to Union Square.</p></article>
-<article><h2>Test the streets</h2><p>Press <kbd>G</kbd> then <kbd>T</kbd> for a temporary drive. Try <kbd>B</kbd> for weather, <kbd>[</kbd> and <kbd>]</kbd> for the hour and <kbd>C</kbd> once for the hood or twice from chase view for the driver’s seat. At 4K, press <kbd>V</kbd> until Performance appears.</p></article>
+<figure class="hero"><img src="/yellow-shift-files/island-0927.jpg" width="1920" height="1080" alt="A yellow cab crossing Delancey Street onto Norfolk Street, with a lit corner cafe and the in-game route map"><figcaption><span>In-game capture · Delancey and Norfolk Streets, Lower East Side</span></figcaption></figure>
+<section style="grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))">
+<article><h2>Choose a neighborhood</h2><p>Before moving on a fresh shift, press <kbd>N</kbd> to cycle 33 starting areas. The first nine are in and around Midtown. The next 24 cover the rest of the island.</p></article>
+<article><h2>Drive</h2><p><kbd>WASD</kbd> or arrow keys, <kbd>Space</kbd> to brake, <kbd>C</kbd> for the camera. Stop inside the mint pickup ring, then follow the blue route. <kbd>P</kbd> then <kbd>Q</kbd> quits.</p></article>
+<article><h2>New since Preview 6</h2><p>Redrawn building fronts, shops with matching interiors, uptown hills and viaducts, the harbor, weather and seasons, detailed cabs, and heavier driving with jumps, rollovers and street furniture that breaks.</p></article>
+<article><h2>Known limits</h2><p>Highways, major bridges, tunnels and park drives are closed. Signal timing is invented. If frames drop, press <kbd>V</kbd> until Performance appears.</p></article>
 </section>
 <details id="verify"><summary>Verify the helper or download the game directly</summary>
-<p>Use these commands in Terminal to verify the helper ZIP in Downloads. The <a href="https://github.com/allen-nslabs/yellow-shift-releases/releases/download/unreal-preview-6/SHA256SUMS.txt">checksum list</a> includes all three parts and the combined ZIP.</p>
+<p>Use these commands in Terminal to verify the helper ZIP in Downloads. The <a href="https://github.com/allen-nslabs/yellow-shift-releases/releases/download/island-test-3/SHA256SUMS.txt">checksum list</a> includes all four parts and the combined ZIP.</p>
 <pre>cd ~/Downloads &amp;&amp;
-echo '2ad2341c6ebd5201170e67b395d7b45f77aadcd729e3b7704a444d3da7c89cc4  YellowShift-Download-0.9.24.zip' | shasum -a 256 -c -</pre>
+echo 'f9a9ce13911702045668e57f8dfeaa914ceb5103a8a5e62db6eff9c24aa2dcf5  YellowShift-Download-0.9.27.zip' | shasum -a 256 -c -</pre>
 <p>To download without the helper, run this in Terminal. It creates a new folder in Downloads and checks the assembled game before extraction.</p>
 <pre>(
 set -e
 cd "$(mktemp -d "$HOME/Downloads/YellowShift.XXXXXX")"
-url='https://github.com/allen-nslabs/yellow-shift-releases/releases/download/unreal-preview-6/'
-for i in 01 02 03; do
-  curl -q -fL --proto '=https' --retry 3 -o part "${url}YellowShift-0.9.24-Mac-arm64.zip.part$i"
+url='https://github.com/allen-nslabs/yellow-shift-releases/releases/download/island-test-3/'
+for i in 01 02 03 04; do
+  curl -q -fL --proto '=https' --retry 3 -o part "${url}YellowShift-0.9.27-Mac-arm64.zip.part$i"
   cat part &gt;&gt; game.zip
   rm part
 done
-echo 'f72e7bf1d14c873a1d64ac6a91b5cb58b4df0485323b59b33f6f666c7a7bda04  game.zip' | shasum -a 256 -c -
+echo '67a2366256461ffe44fa36d080f7b210c167b247593a77485057f2f2f235a223  game.zip' | shasum -a 256 -c -
 ditto -x -k game.zip .
 codesign --verify --strict --deep YellowShift.app
 rm game.zip
 open -R YellowShift.app
 )</pre>
-<p class="meta">Career saves stay on this Mac. The browser game saves separately. <a href="https://github.com/allen-nslabs/yellow-shift-releases/releases/tag/unreal-preview-6">Release files</a> · <a href="https://github.com/allen-nslabs/yellow-shift-releases/releases/tag/unreal-preview-5">Previous preview</a></p>
+<p class="meta">Career saves stay on this Mac. The browser game saves separately. <a href="https://github.com/allen-nslabs/yellow-shift-releases/releases/tag/island-test-3">Release files</a> · <a href="https://github.com/allen-nslabs/yellow-shift-releases/releases/tag/unreal-preview-6">Previous preview</a></p>
 </details>
 <details><summary>Capture credits</summary>
 <p class="meta">Adapted from <a href="https://huggingface.co/datasets/digitalrealitylab/HSRD-100">HSRD-100 by Digital Reality Lab</a> (2025), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Characters were reposed, rigged, shaded and animated. Motion from the <a href="https://mocap.cs.cmu.edu/">CMU Graphics Lab</a>. Facade studies use <a href="https://www.mapillary.com/">Mapillary</a> photographs under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Individual contributors and image links are listed in Contents/Resources/CREDITS.txt in the game bundle. Street geometry uses NYC open data. Signs are fictional.
@@ -111,17 +105,4 @@ open -a "Google Chrome" "YellowShift-0.5.1-mac/Yellow Shift.html"</pre>
 </div>
 <footer><span>© 2026 North South Labs LLC</span><a href="yellow-shift-files/YellowShift-0.5.0-mac.zip" download>Previous drive (0.5.0)</a><a href="yellow-shift-files/YellowShift-0.1.0-mac.zip" download>Original demos (0.1.0)</a></footer>
 </main>
-<script>
-const buttons=document.querySelectorAll('[data-view]')
-const alt={"drive": "Driver’s view of morning traffic and street trees near Union Square", "trees": "Close view of the tree canopy above the sidewalk", "facade": "A brick facade on East 14th Street with tall arched windows"}
-buttons.forEach(button=>button.addEventListener('click',()=>{
- const view=button.dataset.view
- const url='/yellow-shift-files/'+view+'-0924.jpg'
- document.getElementById('frame').href=url
- const image=document.getElementById('street')
- image.alt=alt[view]
- image.src=url
- buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
-}))
-</script>
 </body></html>
