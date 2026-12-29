@@ -12,7 +12,7 @@
     },
     {
       "source": "/space/mac",
-      "destination": "https://github.com/allen-nslabs/space-industrialization-releases/releases/download/unreal-preview-12/SpaceIndustrialization-Preview-12-Mac-arm64.zip",
+      "destination": "https://github.com/allen-nslabs/space-industrialization-releases/releases/download/unreal-preview-13/SpaceIndustrialization-Preview-13-Mac-arm64.zip",
       "permanent": false
     },
     {
