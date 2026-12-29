@@ -7,7 +7,7 @@
   "redirects": [
     {
       "source": "/timber-to-towers/mac",
-      "destination": "https://github.com/allen-nslabs/timber-to-towers-releases/releases/download/unreal-preview-3/TimberToTowers-Preview-3-Mac-arm64.zip",
+      "destination": "https://github.com/allen-nslabs/timber-to-towers-releases/releases/download/unreal-preview-4/TimberToTowers-Preview-4-Mac-arm64.zip",
       "permanent": false
     },
     {
