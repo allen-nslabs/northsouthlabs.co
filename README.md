@@ -86,9 +86,9 @@ The unlisted page at `/yellow-shift` offers a public Apple silicon ZIP without a
 
 For each Mac preview, stage the signed app ZIP and a single-entry `SHA256SUMS.txt` in an isolated folder. Publish those two assets as a GitHub prerelease after testing the extracted bundle. Match the filename, size and SHA-256 on the page and update both native redirects. Verify a signed-out download and compare its checksum after deployment.
 
-The earlier Midnight Run WebGL game remains available at `/yellow-shift#browser`. Its `/yellow-shift/browser` redirect targets the versioned public offline ZIP in `public/yellow-shift-files`.
+The earlier Midnight Run WebGL game remains available at `/yellow-shift#browser`. Its `/yellow-shift/browser` redirect targets the versioned offline ZIP in the [`browser-builds` release](https://github.com/allen-nslabs/yellow-shift-releases/releases/tag/browser-builds). Old `/yellow-shift-files/*.zip` links redirect there too. Keep ZIPs out of `public`: every deployment stores its own copy, and that counts toward Vercel's 10 GB deployment storage limit.
 
-Build the allowlisted ZIP with `mac_release.py` in the Yellow Shift nightdrive project. For each new version, add the ZIP and its SHA-256 file, retain the previous version for rollback, update the filename, hash and size in `public/yellow-shift.html` and update the redirect together. Exclude development archives, raw data and working files. Run `npm run build`, verify the actual download and test the extracted Yellow Shift.html offline. Confirm public distribution before pushing these files to main.
+Build the allowlisted ZIP with `mac_release.py` in the Yellow Shift nightdrive project. For each new version, upload the ZIP to that release and refresh its `SHA256SUMS.txt`, add the ZIP's `.sha256` file to `public/yellow-shift-files`, retain the previous version for rollback, update the filename, hash and size in `public/yellow-shift.html` and update the redirect together. Exclude development archives, raw data and working files. Run `npm run build`, verify the actual download and test the extracted Yellow Shift.html offline. Confirm public distribution before uploading.
 
 ## Editing
 
