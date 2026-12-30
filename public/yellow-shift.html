@@ -45,41 +45,41 @@ h2{margin-bottom:8px}.web{margin-top:40px;border-top:1px solid var(--line);paddi
 <body>
 <main>
 
-<header><a href="/">North South Labs</a><span>Manhattan &nbsp; / &nbsp; Unreal Preview 8</span></header>
+<header><a href="/">North South Labs</a><span>Manhattan &nbsp; / &nbsp; Unreal Preview 9</span></header>
 <div class="row"><h1><b aria-hidden="true">///</b> Yellow Shift</h1>
-<a class="cta" href="/yellow-shift/mac">Download Preview 8 for Mac <span aria-hidden="true">↓</span></a></div>
-<p>Drive all of Manhattan’s city streets, Inwood to Battery Park City, with traffic, signals, pedestrians and fares. This is the newest build and still a work in progress.</p>
-<p class="meta"><strong>Apple silicon · macOS 14 or later · 5.83 GB download</strong> &nbsp;·&nbsp; 13 GB free for setup · <a href="#browser">Earlier browser game</a></p>
-<p>Open the ZIP and launch <strong>Yellow Shift Download</strong>. Choose a folder. The helper downloads four parts from GitHub, checks their SHA-256 hashes and reveals <strong>YellowShift.app</strong> in Finder. Open it to play. The first open can take about half a minute while macOS checks the game. No account or Unreal installation required.</p>
+<a class="cta" href="/yellow-shift/mac">Download Preview 9 for Mac <span aria-hidden="true">↓</span></a></div>
+<p>Drive all of Manhattan’s city streets, Inwood to Battery Park City. Build a career one fare at a time, or pick free roam and explore with no clock. This is the newest build and still a work in progress.</p>
+<p class="meta"><strong>Apple silicon · macOS 14 or later · 6.66 GB download</strong> &nbsp;·&nbsp; 14 GB free for setup · <a href="#browser">Earlier browser game</a></p>
+<p>Open the ZIP and launch <strong>Yellow Shift Download</strong>. Choose a folder. The helper downloads five parts from GitHub, checks their SHA-256 hashes and reveals <strong>YellowShift.app</strong> in Finder. Open it to play. The first open can take about half a minute while macOS checks the game. No account or Unreal installation required.</p>
 <p class="meta">Both apps are locally signed and lack Apple notarization. If macOS blocks either app, see <a href="https://support.apple.com/en-us/102445">Apple’s app security guidance</a>. <a href="#verify">Checksums and direct download</a></p>
-<figure class="hero"><img src="/yellow-shift-files/island-0927.jpg" width="1920" height="1080" alt="A yellow cab crossing Delancey Street onto Norfolk Street, with a lit corner cafe and the in-game route map"><figcaption><span>In-game capture · Delancey and Norfolk Streets, Lower East Side</span></figcaption></figure>
+<figure class="hero"><img src="/yellow-shift-files/island-0929.jpg" width="1920" height="1080" alt="A yellow cab on the grass in Central Park in free roam, with the GPS turned to the way the cab faces"><figcaption><span>In-game capture · Free roam, Central Park</span></figcaption></figure>
 <section style="grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))">
-<article><h2>Choose a neighborhood</h2><p>Before moving on a fresh shift, press <kbd>N</kbd> to cycle 33 starting areas. The first nine are in and around Midtown. The next 24 cover the rest of the island.</p></article>
-<article><h2>Drive</h2><p><kbd>WASD</kbd> or arrow keys, <kbd>Space</kbd> to brake, <kbd>C</kbd> for the camera. Stop inside the mint pickup ring, then follow the blue route. <kbd>P</kbd> then <kbd>Q</kbd> quits.</p></article>
-<article><h2>New since Preview 6</h2><p>Redrawn building fronts, shops with matching interiors, uptown hills and viaducts, the harbor, weather and seasons, detailed cabs, and heavier driving with jumps, rollovers and street furniture that breaks. Preview 8 matches Preview 7 with the brand marks removed from pedestrians’ clothes and shoes.</p></article>
-<article><h2>Known limits</h2><p>Highways, major bridges, tunnels and park drives are closed. Signal timing is invented. If frames drop, press <kbd>V</kbd> until Performance appears.</p></article>
+<article><h2>Free roam or career</h2><p>Free roam has no clock and no fares. Press <kbd>M</kbd> for the map and travel to any neighborhood. In a career you earn cash and rank, take on special fares, and buy, upgrade and hire out cars.</p></article>
+<article><h2>Drive</h2><p><kbd>WASD</kbd> or arrow keys, <kbd>Space</kbd> to brake, <kbd>Shift</kbd> for the handbrake, <kbd>C</kbd> for the camera. For a fare, stop inside the mint ring, then follow the blue route. <kbd>Esc</kbd> opens the menu, where you can quit.</p></article>
+<article><h2>New since Preview 8</h2><p>Free roam, a full career, and a GPS that turns with the car. Gears, new crash damage and police who react. Voices for the driver, passengers and pedestrians. Park drives you can use. New faces, clothes and shoes, staff in uniform, and real building entrances.</p></article>
+<article><h2>Known limits</h2><p>Highways, major bridges and tunnels are closed. Signal timing is invented. Most of what is new has had little playtesting. If frames drop, set Picture to Faster in Settings.</p></article>
 </section>
 <details id="verify"><summary>Verify the helper or download the game directly</summary>
-<p>Use these commands in Terminal to verify the helper ZIP in Downloads. The <a href="https://github.com/allen-nslabs/yellow-shift-releases/releases/download/unreal-preview-8/SHA256SUMS.txt">checksum list</a> includes all four parts and the combined ZIP.</p>
+<p>Use these commands in Terminal to verify the helper ZIP in Downloads. The <a href="https://github.com/allen-nslabs/yellow-shift-releases/releases/download/unreal-preview-9/SHA256SUMS.txt">checksum list</a> includes all five parts and the combined ZIP.</p>
 <pre>cd ~/Downloads &amp;&amp;
-echo '28503a0ec4e49f907ecc51eeaf335751136c847cdafe4205ea593e686627751f  YellowShift-Download-0.9.28.zip' | shasum -a 256 -c -</pre>
+echo '1d2a9c2a0bdc488bec412c9174faf607260eb5f928d3fb276fd988958195cb68  YellowShift-Download-0.9.29.zip' | shasum -a 256 -c -</pre>
 <p>To download without the helper, run this in Terminal. It creates a new folder in Downloads and checks the assembled game before extraction.</p>
 <pre>(
 set -e
 cd "$(mktemp -d "$HOME/Downloads/YellowShift.XXXXXX")"
-url='https://github.com/allen-nslabs/yellow-shift-releases/releases/download/unreal-preview-8/'
-for i in 01 02 03 04; do
-  curl -q -fL --proto '=https' --retry 3 -o part "${url}YellowShift-0.9.28-Mac-arm64.zip.part$i"
+url='https://github.com/allen-nslabs/yellow-shift-releases/releases/download/unreal-preview-9/'
+for i in 01 02 03 04 05; do
+  curl -q -fL --proto '=https' --retry 3 -o part "${url}YellowShift-0.9.29-Mac-arm64.zip.part$i"
   cat part &gt;&gt; game.zip
   rm part
 done
-echo '50c64f5450def94276bcd429f6abd97d474c7efc29c9a694a4adcf8285bfd73a  game.zip' | shasum -a 256 -c -
+echo '0a9703b7a1505cc33b04aef7c4c821473a5ec7be7c4dff9a90f6c5b8cb354a1b  game.zip' | shasum -a 256 -c -
 ditto -x -k game.zip .
 codesign --verify --strict --deep YellowShift.app
 rm game.zip
 open -R YellowShift.app
 )</pre>
-<p class="meta">Career saves stay on this Mac. The browser game saves separately. <a href="https://github.com/allen-nslabs/yellow-shift-releases/releases/tag/unreal-preview-8">Release files</a></p>
+<p class="meta">Career saves stay on this Mac. The browser game saves separately. <a href="https://github.com/allen-nslabs/yellow-shift-releases/releases/tag/unreal-preview-9">Release files</a></p>
 </details>
 <details><summary>Capture credits</summary>
 <p class="meta">Adapted from <a href="https://huggingface.co/datasets/digitalrealitylab/HSRD-100">HSRD-100 by Digital Reality Lab</a> (2025), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Characters were reposed, rigged, shaded, retouched and animated. Motion from the <a href="https://mocap.cs.cmu.edu/">CMU Graphics Lab</a>. Facade studies use <a href="https://www.mapillary.com/">Mapillary</a> photographs under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Individual contributors and image links are listed in Contents/Resources/CREDITS.txt in the game bundle. Street geometry uses NYC open data. Signs are fictional.
