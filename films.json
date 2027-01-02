@@ -1,0 +1,21 @@
+{
+  "from": "https://github.com/allen-nslabs/space-industrialization-releases/releases/download/cinematics-1/",
+  "films": [
+    {
+      "file": "space-age-1-film-1.mp4",
+      "sha256": "4ddc1893aa2a7073d887b43e71ae4491300f447adaed1be77dedd471a35231be"
+    },
+    {
+      "file": "space-age-2-film-1.mp4",
+      "sha256": "8fc0c551bc4c7e731adf6223a5184e343cc4df90cf5b8275676277543ccc4d83"
+    },
+    {
+      "file": "space-age-3-film-1.mp4",
+      "sha256": "ef61901d988f207af124b8f0912005fc918b321c517fdbdf3b1e33aabd164343"
+    },
+    {
+      "file": "space-age-4-film-1.mp4",
+      "sha256": "e8200035fa746052b1c9db66344c17cb9c22ae4312c7d9401d3f9764267bf380"
+    }
+  ]
+}
