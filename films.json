@@ -1,21 +1,21 @@
 {
-  "from": "https://github.com/allen-nslabs/space-industrialization-releases/releases/download/cinematics-2/",
+  "from": "https://github.com/allen-nslabs/space-industrialization-releases/releases/download/cinematics-3/",
   "films": [
     {
-      "file": "space-age-1-film-2.mp4",
-      "sha256": "1100abf33748477bc0db280a355b4f6517d7b74560ac54b094c10dea1c69d145"
+      "file": "space-age-1-film-3.mp4",
+      "sha256": "33158b46947fd1aa844870b15e6af61574f734ded6fa58703cb841ad083ad399"
     },
     {
-      "file": "space-age-2-film-2.mp4",
-      "sha256": "4c5a4cbcea4428109fc29ec26291336f43f70e2ae7efbccc480788c27615b566"
+      "file": "space-age-2-film-3.mp4",
+      "sha256": "a979c4e89a1f7f6811d21795de5a579dfe7eb54add3e9d66c7470f04deccd53c"
     },
     {
-      "file": "space-age-3-film-2.mp4",
-      "sha256": "34f6aa65115fa160c98cc26191ec0d126fc6c950ca7a5b999f1ad903729164b6"
+      "file": "space-age-3-film-3.mp4",
+      "sha256": "2f1088c23e3d382c89be82c6ad4b09591ee7e1434e155120bfda2886939e5100"
     },
     {
-      "file": "space-age-4-film-2.mp4",
-      "sha256": "d86bcff7ebe8ac75d69fa042a92af803538c8a50ab0ca8b66145d8dfb9fac58d"
+      "file": "space-age-4-film-3.mp4",
+      "sha256": "55adc70d2676f3e6e79cd64c7db29d9182e413830eb1d17992d8cfb8bc3cebf8"
     }
   ]
 }
